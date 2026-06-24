@@ -1,1 +1,24 @@
+                                   | INTRO |
+===OVERVIEW===
+|scanning techniques|
+>Host discovery
+>Port scanning
+>Service enumeration and detection
+>OS detection
+>Scriptable interaction with the target service (Nmap Scripting Engine)
+
+|basic syntax|  nmap <scan types> <options> <target>
+
+===SCAN TECHNIQUES===
+|view techniques| nmap --help (listed in subsection of output)
+ex: TCP-SYN scan (-sS) is a defualt setting and very popular due to its it speed
+(it sends one packet with the SYN flag and so never completes the 3-way handshake, 
+getting a SYN-ACK flaged pckt bck means its open, RST flaged means its closed, 
+no packed is displayed as filtered since the firewall may be dropping it)
+
+                                   | HOST DISCOVERY |
+
+
+
+
 
