@@ -1,6 +1,8 @@
                                  | CHEATSHEET |
-*TTL and OSes*  (-sn -PE --traceroute)
+*TTL and OSes*  (-sn -PE --packet-trace) (on remote hosts)
 Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1.
+TRACING
+-Pn -n --disable-arp-ping --packet-trace -p <P> --reason
 
 -T0: Paranoid (slowest, stealthiest)
 -T1: Sneaky
@@ -14,15 +16,24 @@ Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at leas
 
 --packet-trace                             view individual packet's behavior 
 --reason                                   display reason for specific result
---disable-arp-ping                         self explanitory
+--disable-arp-ping                         self explanitory, might be stealthier IDK
 -PE                                        only send ICMP echo requests (dropped by most firewalls)
 
 -sn                                        disable port scanning (uses a combo. of techniques to determine status)
 | grep for | cut -d" " -f5                 output a list of hosts from sn scan
 
 
--sS                                         fast, stealthy, and reliable (combining with -Pn is handy)
+-sS                                         top 1000 TCP prts fast, stealthy, and reliable 
+                                            (combining with -Pn is handy)
 -sU                                         UDP scan
+-p <ports>                                  ports to scan
+-F                                          top 100 ports
+--top-ports=10                              top 10 ports
+-p-                                         all ports
+-n	                                        Disable DNS resolution
+--disable-arp-ping	                        Disable ARP ping
+-sT                                         TCP port scan (non privileged, uses 3-way handshake
+                                            , shows exaxt port state, leaves logs on target)
 
                              === HOST DISCOVERY ===
 nmap -PE -PS80,443,3389 -PP -PU40125,161 -PA21 --source-port 53  Aggressive Host Discovery 1
@@ -93,6 +104,32 @@ cut -d" " -f5: extracts the 5th space-separated field from text.
 much much slower, but can bypass firewall restrictions that would hide hosts)
 >>
 
+                              | HOST AND PORT SCANNING |
+TARGET INFO FOR LIVE HOSTS
+>Open ports and its services
+>Service versions
+>Information that the services provided
+>Operating system
+
+THE 6 PORT STATES
+open: This indicates that the connection to the scanned port has been established. These connections can be TCP connections, UDP datagrams as well as SCTP associations.
+closed:	When the port is shown as closed, the TCP protocol indicates that the packet we received back contains an RST flag. This scanning method can also be used to determine if our target is alive or not.
+filtered:	Nmap cannot correctly identify whether the scanned port is open or closed because either no response is returned from the target for the port or we get an error code from the target.
+unfiltered:	This state of a port only occurs during the TCP-ACK scan and means that the port is accessible, but it cannot be determined whether it is open or closed.
+open|filtered:	If we do not get a response for a specific port, Nmap will set it to that state. This indicates that a firewall or packet filter may protect the port.
+closed|filtered:	This state only occurs in the IP ID idle scans and indicates that it was impossible to determine if the scanned port is closed or filtered by a firewall.
+
+FILTERED PORTS
+ports marked filtered can be either *dropped* or *rejected* 
+CHECKING WHICH
+--reason
+OR
+sudo nmap <T> -p <P> --packet-trace -n --disable-arp-ping -Pn
+(2 SENTs with major time diffrences indicates the firewall drops the pckts)
+(and ICMP reply with error code 3 on a live host indicates the frwll rejected them)
+
+DISCOVERING OPEN UDP PORTS (this is much slower)
+tracing: -sU -Pn -n --disable-arp-ping --packet-trace -p <P> --reason
 
 
 
