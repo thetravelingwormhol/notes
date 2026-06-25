@@ -105,6 +105,8 @@ much much slower, but can bypass firewall restrictions that would hide hosts)
 >>
 
                               | HOST AND PORT SCANNING |
+(https://nmap.org/book/man-port-scanning-techniques.html)
+
 TARGET INFO FOR LIVE HOSTS
 >Open ports and its services
 >Service versions
@@ -129,7 +131,18 @@ sudo nmap <T> -p <P> --packet-trace -n --disable-arp-ping -Pn
 (and ICMP reply with error code 3 on a live host indicates the frwll rejected them)
 
 DISCOVERING OPEN UDP PORTS (this is much slower)
-tracing: -sU -Pn -n --disable-arp-ping --packet-trace -p <P> --reason
+tracing udp packts: -sU -Pn -n --disable-arp-ping --packet-trace -p <P> --reason
+
+UNRELIABILITY 
+untrustworthy or non-RFC-comlient hosts can easily throw off Nmap results
+(esp. FIN, NULL, and Xmas scans) these issues tend to be scan-specific 
+
+SCAN TYPES
+Only one method may be used at a time, except that UDP scan (-sU) and any one of the 
+SCTP scan types (-sY, -sZ) may be combined with any one of the TCP scan types. As a 
+memory aid, port scan type options are of the form -s<C>, where <C> is a prominent character in the scan name
+
+
 
 
 
