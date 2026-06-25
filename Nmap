@@ -20,11 +20,11 @@
 -Pn                                         skip host discovery, scan everything
 -PS<port ranges+ports (separated by comas)> CP SYN Ping  (can help bypass firewalls for host discovery, default port is 80)
 -PA<port ranges+ports>                      TCP ACK Ping (can also help bypass different firewalls than SYN, same default port)
--PU<port ranges+ports>                      UDP Ping (bypasses firewalls and filters that only screen TCP)
+-PU<port ranges+ports>                      (port 53 is good for DNS discov.) UDP Ping (bypasses firewalls and filters that only screen TCP)
 -PY<port ranges+ports>                      sends SCTP packet containing a minimal INIT chunk
 -PE (ICMP echo); -PP (timestamp; -PM (adress mask)   <<< diffrent ping types, can sometimes be helpfull against firewalls
 -PO <protocol list>                         (IP Protocol Ping, uses comma-separated list of protocol numbers. 1 for ICMP, 6 for TCP, 17 for UDP, ect.)
-
+-PR                                         ARP PING (good for local ethernet nets since firewalls typically don’t block ARP)
 
 TCP or UDP probes (-PS, -PA, or -PU)
 
