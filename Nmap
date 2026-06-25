@@ -14,6 +14,7 @@
 -sS                                         fast, stealthy, and reliable (combining with -Pn is handy)
 -sU                                         UDP scan
 
+nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery w/ probes
 -sn -PR                                     good combo for speedy local net host discovery
 -sU -p 53                                   UDP scan for host discovery
 -sL                                         list scan (reverse DNS lookup)
