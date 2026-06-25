@@ -1,4 +1,7 @@
                                  | CHEATSHEET |
+*TTL and OSes*  (-sn -PE --traceroute)
+Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1.
+
 -T0: Paranoid (slowest, stealthiest)
 -T1: Sneaky
 -T2: Polite
@@ -22,7 +25,9 @@
 -sU                                         UDP scan
 
                              === HOST DISCOVERY ===
-nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery w/ probes
+nmap -PE -PS80,443,3389 -PP -PU40125,161 -PA21 --source-port 53  Aggressive Host Discovery 1
+
+nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w/ probes
 -sn -PR                                     good combo for speedy local net host discovery
 -sU -p 53                                   UDP scan for host discovery
 -sL                                         list scan (reverse DNS lookup)
@@ -79,6 +84,7 @@ cut -d" " -f5: extracts the 5th space-separated field from text.
 ===HOST DISCOVERY STRATS.=== 
 (https://www.device42.com/blog/2023/03/29/nmap-host-discovery-the-ultimate-guide/)
 (http://nmap.org/book/man-host-discovery.html)
+(https://nmap.org/book/host-discovery-strategies.html)
 
 >>list scan: -sL
 (dosn't scan anything, does a reverse DNS lookup to find hostname for target)
