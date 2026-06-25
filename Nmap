@@ -10,6 +10,12 @@
 -sn                                        disable port scanning (uses a combo. of techniques to determine status)
 | grep for | cut -d" " -f5                 output a list of hosts from sn scan
 
+
+-sS                                         fast, stealthy, and reliable (combining with -Pn is handy)
+-sU                                         UDP scan
+
+-sn -PR                                     good combo for speedy local net host discovery
+-sU -p 53                                   UDP scan for host discovery
 -sL                                         list scan (reverse DNS lookup)
 -Pn                                         skip host discovery, scan everything
 -PS<port ranges+ports (separated by comas)> CP SYN Ping  (can help bypass firewalls for host discovery, default port is 80)
