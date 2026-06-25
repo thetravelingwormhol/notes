@@ -1,4 +1,11 @@
                                  | CHEATSHEET |
+-T0: Paranoid (slowest, stealthiest)
+-T1: Sneaky
+-T2: Polite
+-T3: Normal
+-T4: Aggressive
+-T5: Insane (fastest, least stealthy)
+
 -oA <name>                                 store in all formats
 -iL <file>                                 scan from list
 
@@ -14,6 +21,7 @@
 -sS                                         fast, stealthy, and reliable (combining with -Pn is handy)
 -sU                                         UDP scan
 
+                             === HOST DISCOVERY ===
 nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery w/ probes
 -sn -PR                                     good combo for speedy local net host discovery
 -sU -p 53                                   UDP scan for host discovery
