@@ -1,13 +1,24 @@
                                  | CHEATSHEET |
--sn	 disable port scanning.
--oA <name> store in all formats
--iL <file> scan from list
--sn  disable port scanning (uses a combo. of techniques to determine status)
-| grep for | cut -d" " -f5   output a list of hosts from sn scan
---packet-trace   view individual packet's behavior 
---reason    display reason for specific result
---disable-arp-ping    self explanitory
--PE   only send ICMP echo requests (dropped by most firewalls)
+-oA <name>                                 store in all formats
+-iL <file>                                 scan from list
+
+--packet-trace                             view individual packet's behavior 
+--reason                                   display reason for specific result
+--disable-arp-ping                         self explanitory
+-PE                                        only send ICMP echo requests (dropped by most firewalls)
+
+-sn                                        disable port scanning (uses a combo. of techniques to determine status)
+| grep for | cut -d" " -f5                 output a list of hosts from sn scan
+
+-sL                                         list scan (reverse DNS lookup)
+-Pn                                         skip host discovery, scan everything
+-PS<port ranges+ports (separated by comas)> CP SYN Ping  (can help bypass firewalls for host discovery, default port is 80)
+-PA<port ranges+ports>                      TCP ACK Ping (can also help bypass different firewalls than SYN, same default port)
+-PU<port ranges+ports>                      UDP Ping (bypasses firewalls and filters that only screen TCP)
+-PY<port ranges+ports>                      sends SCTP packet containing a minimal INIT chunk
+-PE (ICMP echo); -PP (timestamp; -PM (adress mask)   <<< diffrent ping types, can sometimes be helpfull against firewalls
+-PO <protocol list>                         (IP Protocol Ping, uses comma-separated list of protocol numbers. 1 for ICMP, 6 for TCP, 17 for UDP, ect.)
+
 
 TCP or UDP probes (-PS, -PA, or -PU)
 
@@ -36,23 +47,31 @@ no packed is displayed as filtered since the firewall may be dropping it)
 There are many options Nmap provides to determine whether our target is alive or not.
 The most effective host discovery method is to use *ICMP echo requests*???
 
-(ex:) sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5
+>>(ex:) sudo nmap 10.129.2.0/24 -sn -oA tnet | grep for | cut -d" " -f5
 10.129.2.0/24:	Target network range.
 -sn:	Disables port scanning.
 -oA tnet:	Stores the results in all formats starting with the name 'tnet'.
 cut -d" " -f5: extracts the 5th space-separated field from text.
 (NOTE: This scanning method works only if the firewalls of the hosts allow it)
 
-===SCANNING FROM A LIST OF IPS===
-sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d" " -f5
+===SCANNING FROM A LIST OF IPS (EX.)===
+>>sudo nmap -sn -oA tnet -iL hosts.lst | grep for | cut -d" " -f5
 -sn	Disables port scanning. 
 -oA tnet	Stores the results in all formats starting with the name 'tnet'.
 -iL	Performs defined scans against targets in provided 'hosts.lst' list.
 (NOTE AGAIN: firewalls make this very unreliable)
 
-===HOST DISCOVERY STRATS.=== (https://www.device42.com/blog/2023/03/29/nmap-host-discovery-the-ultimate-guide/)
-list scan: -sL
+===HOST DISCOVERY STRATS.=== 
+(https://www.device42.com/blog/2023/03/29/nmap-host-discovery-the-ultimate-guide/)
+(http://nmap.org/book/man-host-discovery.html)
+
+>>list scan: -sL
 (dosn't scan anything, does a reverse DNS lookup to find hostname for target)
+>>skip host discovery, scan every address: -Pn
+(nmap will skip host discovry and completly scan the entire range of IPs,
+much much slower, but can bypass firewall restrictions that would hide hosts)
+>>
+
 
 
 
