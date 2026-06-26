@@ -2,6 +2,7 @@ nc -nv <IP> <PORT>                                     banner grabbing
 sudo tcpdump -i eth0 host <local> and <remote>         intercept trafic
 
                                   | CHEATSHEET |
+SEARCHING SCRIPS EX. : nmap --script-help "http-*"
 SCRIPTS: banner, hostmap-crtsh (uses Certificate Transparency logs to find subdomains tied to a target.)
 dns-brute (subdomain BF) http-enum (web dir enum.), http-headers (http server headers),
 http-robots.txt (parses rbts.txt for paths), http-brute (brute forces web forms), 
@@ -274,6 +275,69 @@ vuln	| Identification of specific vulnerabilities.
 run defualt scripts | sudo nmap <target> -sC
 run script catigory | sudo nmap <target> --script <category>
 run specific scripts |  sudo nmap <target> --script <script-name>,<script-name>,...
+
+                               | performance |
+(https://nmap.org/book/man-performance.html)
+
+TO AVOID WASTED TIME FINE TUNING:
+>> -T0 and -T1 are for IDS evasion
+>> -T3 does nothing since its the default
+>> -T4 is good for reasonably fast and reliable networks
+>> -T5 is for very fast net.s and trades accuracy for speed
+
+rate to send packets: --min-rate <number> 
+(If we know the network bandwidth, we can work with the rate of packets sent)
+
+--min-parallelism <numprobes>; --max-parallelism <numprobes>
+( the ideal parallelism can drop to one if the network proves unreliable and rise 
+to several hundred in perfect conditions.)
+on SLOW NETWORKS:
+(a value of 10 might be reasonable, though only adjust this value as a last resort)
+
+--min-rtt-timeout (rarely ever used)
+--initial-rtt-timeout <#>ms
+--max-rtt-timeout <time> (ex: --max-rtt-timeout 100ms (good for local nets.))
+(Look at the maximum round trip time out of ten packets or so. You might want to 
+double that for the --initial-rtt-timeout and triple or quadruple it for the 
+--max-rtt-timeout. Generally do not set the maximum RTT below 100 ms, no matter 
+what the ping times are. Nor exceed 1000 ms.)
+
+ packets sent simultaneously: --min-rate <number>
+
+number of retries for the scanned ports: --max-retries <number> (generaly 0-10)
+
+give up on slow hosts: --host-timeout <time>
+(or example, specify 30m so one host can't kneecap a long scan
+(The special value 0 can be used to mean “no timeout”,)
+
+cap script execution length: --script-timeout <time> 
+
+--scan-delay <time>; --max-scan-delay <time> (Adjust delay between probes)
+wait at least the given amount of time between each probe it sends to a given host
+(usefull if there's known rate limiting)
+(Another use of --scan-delay is to evade threshold based intrusion detection and prevention
+ex: https://nmap.org/book/subvert-ids.html#defeating-ids-snort-portscan,
+a lot of intrusion detection systems can be snuck around this way)
+
+--min-rate <number>; --max-rate <number> (Directly control the scanning rate)
+(Use --max-rate 100, for example, to limit sending to 100 packets per second on a fast network. 
+Use --max-rate 0.1 for a slow scan of one packet every ten seconds. Use --min-rate and 
+--max-rate together to keep the rate inside a certain range.)
+
+--defeat-rst-ratelimit  (to speed up scans)
+>>Using this option *can reduce accuracy* as some ports will appear non-responsive 
+because Nmap didn't wait long enough for a rate-limited RST response
+>>With a SYN scan, the non-response results in the port being labeled filtered rather 
+than the closed state we see when RST packets are received.
+>>useful when you only care about open ports, and distinguishing between closed and 
+filtered ports isn't worth the extra time.
+
+--defeat-icmp-ratelimit (also trades accuracy for speed)
+>> increases UDP scanning speed
+>> a non-responsive port will be labeled closed|filtered instead of the default 
+open|filtered
+>> CAN BE VERY INACCURATE
+
 
 
 
