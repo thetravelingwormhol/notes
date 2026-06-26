@@ -280,9 +280,16 @@ run specific scripts |  sudo nmap <target> --script <script-name>,<script-name>,
 (https://nmap.org/book/man-performance.html)
 
 TO AVOID WASTED TIME FINE TUNING:
->> -T0 and -T1 are for IDS evasion
+(can be used in combination with fine-grained controls to overide parts of these)
+>> -T0 and -T1 are for IDS evasion (for long scans you may prefer to set the 
+exact timing values you need to speed things up)
+(The main effects of T0 are serializing the scan so only one port is scanned at 
+a time, and waiting five minutes between sending each probe. T1 and T2 are similar
+but they only wait 15 seconds and 0.4 seconds, respectively, between probes)
+>> -T2 is still very slow and cautious 
 >> -T3 does nothing since its the default
->> -T4 is good for reasonably fast and reliable networks
+>> -T4 is good for reasonably modern, fast, and reliable networks (keep on top 
+of using fine adjustments)
 >> -T5 is for very fast net.s and trades accuracy for speed
 
 rate to send packets: --min-rate <number> 
@@ -337,6 +344,15 @@ filtered ports isn't worth the extra time.
 >> a non-responsive port will be labeled closed|filtered instead of the default 
 open|filtered
 >> CAN BE VERY INACCURATE
+
+REFERENCE VALUES:
+>>-T4 does the equivalent of --max-rtt-timeout 1250ms --min-rtt-timeout 100ms 
+--initial-rtt-timeout 500ms --max-retries 6 and sets the maximum TCP and SCTP scan 
+delay to 10ms. 
+>>T5 does the equivalent of --max-rtt-timeout 300ms --min-rtt-timeout 50ms 
+--initial-rtt-timeout 250ms --max-retries 2 --host-timeout 15m --script-timeout 10m 
+as well as setting the maximum TCP and SCTP scan delay to 5ms. Maximum UDP scan delay
+is not set by T4 or T5, but it can be set with the --max-scan-dela
 
 
 
