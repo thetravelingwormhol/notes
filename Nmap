@@ -269,6 +269,43 @@ run defualt scripts | sudo nmap <target> -sC
 run script catigory | sudo nmap <target> --script <category>
 run specific scripts |  sudo nmap <target> --script <script-name>,<script-name>,...
 
+                        | Firewall and IDS/IPS Evasion |
+Firewalls: montitor all incoming traddic and handle connection based on rules
+IDS: scans network for potential attacks, analyzes them, and reports them
+IPS: takes specific defensive measures if a potential attack has been detected
+(The analysis of attacks is based on pattern matching and signatures. If 
+specific patterns are detected, such as a service detection scan, IPS may prevent 
+the pending connection attempts.)
+
+===determining firewall rules===
+SYN (-sS) scans:
+Because dropped packets and ICMP errors are easily distinguishable from RST (closed)
+packets, Nmap can reliably detect filtered TCP ports from open or closed ones, 
+and it does so automatically.
+
+when a a port is marked filtered, it can either be *dropped* or *rejected*
+>>dropped packets are ignored, and no response is returned from the host
+>>rejected packets, which elicit an explicit response: 
+*TCP packets are returned with an RST flag
+*ICMP can contain different types of error codes, including:
+Net Unreachable, Net Prohibited, Host Unreachable, Host Prohibited, Port Unreachable,
+annd Proto Unreachable
+
+
+Nmap's TCP ACK scan (-sA) method is much harder to filter than -sS or -sT scans
+bbecause the firewall cannot determine whether the connection was first established 
+from the external network or the internal network.
+| open and closed ports will both return a RST packet (R): labeled unfiltered, reachable
+| Ports that don't respond, or send certain ICMP error messages back (type 3, code 0, 1, 2, 3, 
+9, 10, or 13): filtered
+
+
+SYN SCAN TRACE
+sudo nmap <IP> -p <ports> -sS -Pn -n --disable-arp-ping --packet-trace
+ACK-SCAN TRACE
+sudo nmap <IP> -p <ports> -sA -Pn -n --disable-arp-ping --packet-trace
+
+                              
                                | performance |
 (https://nmap.org/book/man-performance.html)
 
