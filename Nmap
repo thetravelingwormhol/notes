@@ -220,6 +220,20 @@ between machines. (The port listing shows open ports from the perspective of the
 zombie host!)
 NOTE: "You can add a colon followed by a port number to the zombie host if you wish to probe a particular port on the zombie for IP ID changes. Otherwise Nmap will use the port it uses by default for TCP pings (80)."
 
+-b <FTP relay host> (FTP bounce scan)
+asks an FTP server to scan a target 
+a good way to bypass firewalls since organizational FTP servers
+have more acess to internal hosts then most Internet hosts would
+FORMAT: <username>:<password>@<server>:<port>
+As with a normal URL, you may omit <username>:<password> to login with anon. creds.
+and you can also omit the port 
+USE: scan the target net. for port 21 or ftp with -sV, nmap will tell you if it works
+any ftp server on the Net can be used if you just want to hide yourself
+
+-sO (IP protocol scan (*not a port scan*)): 
+to determine which IP protocols (TCP, ICMP, IGMP, etc.) are supported by targets
+uses the -p option to select scanned protocol numbers, outputs in port format 
+
 
 
 
