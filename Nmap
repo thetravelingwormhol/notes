@@ -2,6 +2,17 @@ nc -nv <IP> <PORT>                                     banner grabbing
 sudo tcpdump -i eth0 host <local> and <remote>         intercept trafic
 
                                   | CHEATSHEET |
+SCRIPTS: banner, hostmap-crtsh (uses Certificate Transparency logs to find subdomains tied to a target.)
+dns-brute (subdomain BF) http-enum (web dir enum.), http-headers (http server headers),
+http-robots.txt (parses rbts.txt for paths), http-brute (brute forces web forms), 
+smb-os-discovery (windows info), smb-enum-shares (lists net. shares), 
+ssl-heartbleed (cheacks TLS/SSL service for hearbleed vul.), ssh-brute (ssh brute force), 
+ftp-anon (checks ftp ser. for anon login)
+
+--script=asn-query,whois,ip-geolocation-maxmind (find info on an ip)
+
+SCRIPT CATEGORIES: vuln, safe, nmap, nmap --script "http-*" (all http vuln. checks)
+
 *TTL and OSes*  (-sn -PE --packet-trace) (on remote hosts)
 Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1.
 TRACING
@@ -29,7 +40,7 @@ verbosity level: (-v / -vv)
 -sn                                        disable port scanning (uses a combo. of techniques to determine status)
 | grep for | cut -d" " -f5                 output a list of hosts from sn scan
 
-
+                                      ===PORT SCANS===
 -sS                                         top 1000 TCP prts fast, stealthy, and reliable 
                                             (combining with -Pn is handy)
 -sU                                         UDP scan
@@ -242,8 +253,27 @@ any ftp server on the Net can be used if you just want to hide yourself
 to determine which IP protocols (TCP, ICMP, IGMP, etc.) are supported by targets
 uses the -p option to select scanned protocol numbers, outputs in port format 
 
+ 
+                              | scripting engine |
+( scripts made in Lua for interacting w/ specific services)
+auth	| Determination of authentication credentials.
+broadcast |	Scripts, which are used for host discovery by broadcasting and the discovered hosts, can be automatically added to the remaining scans.
+brute	| Executes scripts that try to log in to the respective service by brute-forcing with credentials.
+default	| Default scripts executed by using the -sC option.
+discovery	| Evaluation of accessible services.
+dos	| These scripts are used to check services for denial of service vulnerabilities and are used less as it harms the services.
+exploit	| This category of scripts tries to exploit known vulnerabilities for the scanned port.
+external | Scripts that use external services for further processing.
+fuzzer	| This uses scripts to identify vulnerabilities and unexpected packet handling by sending different fields, which can take much time.
+intrusive	| Intrusive scripts that could negatively affect the target system.
+malware |	Checks if some malware infects the target system.
+safe |	Defensive scripts that do not perform intrusive and destructive access.
+version	| Extension for service detection.
+vuln	| Identification of specific vulnerabilities.
 
-
+run defualt scripts | sudo nmap <target> -sC
+run script catigory | sudo nmap <target> --script <category>
+run specific scripts |  sudo nmap <target> --script <script-name>,<script-name>,...
 
 
 
