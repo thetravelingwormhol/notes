@@ -168,6 +168,9 @@ usefull for DNS, SNMP, and DHCP (registered ports 53, 161/162, and 67/68)
 | no response fter several retransmissions: filtered 
 | ICMP unreachable error (type 3, code 0, 1, 2, 3, 9, 10, or 13): also filtered
 
+-sZ (SCTP COOKIE ECHO scan): more advanced SCTP scan
+not *as* obvious a port scan than an INIT scan, can also slip past some FWs
+
 ===-sN; -sF; -sX (TCP NULL, FIN, and Xmas scans)===
 exploit a subtle loophole in the TCP RFC to differentiate between open and closed ports
 "When scanning systems compliant with this RFC text, any packet not containing SYN, 
@@ -186,9 +189,36 @@ also can't distinguish open ports from certain filtered ones, returning open|fil
 
 -sA (TCP ACK scan): never determines open (or even open|filtered) ports
 helps determine whether firewalls are stateful or not and which ports are filtered
+has only the ACK flag set 
+| open and closed ports will both return a RST packet: labeled unfiltered, reachable
+| Ports that don't respond, or send certain ICMP error messages back (type 3, code 0, 1, 2, 3, 
+9, 10, or 13): filtered
 
+-sW (TCP Window scan): exploits a detail of some sys.s to tell closed ports frm open 1s
+lists the port as open or closed if the TCP Window value in that reset is 
+positive or zero, respectively.
+NOTE: Systems that don't support it will usually return all ports closed
+if a few common ports are filtered, it probably works, ocasionaly the open 
+and closed results will be the result of what they actualy are though
 
+-sM (TCP Maimon scan)
+exactly the same as NULL, FIN, and Xmas scans, except that the probe is FIN/ACK
+a RST packet should be generated in response to such a probe whether the port is open or 
+closed. However,BSD-derived systems simply drop the packet if the port is open.
 
+--scanflags (Custom TCP scan)
+For example, --scanflags URGACKPSHRSTSYNFIN sets everything,
+you can combine it with one of the above TCP scan types to borrow
+its procedure for determining port state
+(If you don't specify a base type, SYN scan is used.)
+
+-sI <zombie host>[:<probeport>] (idle scan)
+IDS systems will display the scan as coming from the zombie machine you specify 
+(which must be up and meet certain criteria). Full details at https://nmap.org/book/idlescan.html
+extraordinarily stealthy and permits mapping out IP-based trust relationships 
+between machines. (The port listing shows open ports from the perspective of the 
+zombie host!)
+NOTE: "You can add a colon followed by a port number to the zombie host if you wish to probe a particular port on the zombie for IP ID changes. Otherwise Nmap will use the port it uses by default for TCP pings (80)."
 
 
 
