@@ -11,7 +11,9 @@ TRACING
 -T4: Aggressive
 -T5: Insane (fastest, least stealthy)
 
--oA <name>                                 store in all formats
+Normal output (-oN) with the .nmap file extension
+Grepable output (-oG) with the .gnmap file extension
+XML output (-oX) with the .xml file extension (TO MAKE A WEB PAGE FROM THAT: xsltproc <name>.xml -o <name>.html)
 -iL <file>                                 scan from list
 
 --packet-trace                             view individual packet's behavior 
@@ -171,6 +173,7 @@ usefull for DNS, SNMP, and DHCP (registered ports 53, 161/162, and 67/68)
 -sZ (SCTP COOKIE ECHO scan): more advanced SCTP scan
 not *as* obvious a port scan than an INIT scan, can also slip past some FWs
 
+                                   | TCP F.W. EVASION |
 ===-sN; -sF; -sX (TCP NULL, FIN, and Xmas scans)===
 exploit a subtle loophole in the TCP RFC to differentiate between open and closed ports
 "When scanning systems compliant with this RFC text, any packet not containing SYN, 
