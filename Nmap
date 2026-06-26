@@ -142,8 +142,31 @@ Only one method may be used at a time, except that UDP scan (-sU) and any one of
 SCTP scan types (-sY, -sZ) may be combined with any one of the TCP scan types. As a 
 memory aid, port scan type options are of the form -s<C>, where <C> is a prominent character in the scan name
 
+-sS (TCP SYN scan):  default and most popular scan, accurate and fast, stealthy
+due to not completing tcp connections
+| SYN/ACK indicates the port is listening (open)
+| RST (reset) is indicative of a non-listener.
+|If no response is received after several retransmissions, 
+the port is marked as filtered. The port is also marked filtered if an 
+ICMP unreachable error (type 3, code 0, 1, 2, 3, 9, 10, or 13) is received.
 
+-sT (TCP connect scan): defualt non-privleged scan. louder, makes full connection,
+easily  logged, slower
 
+-sU (UDP scans): slower, can be sped up w/ --host-timeout to skip slow hosts
+usefull for DNS, SNMP, and DHCP (registered ports 53, 161/162, and 67/68) 
+| ICMP port unreachable error (type 3, code 3): closed. 
+|Other ICMP unreachable errors (type 3, codes 0, 1, 2, 9, 10, or 13): filtered.
+| service responded with a UDP packet: open.
+| no response is received after retransmissions: open|filtered.
+(Version detection (-sV) can be used to help tell truly open ports from the filtered ones.)
+
+-sY (SCTP INIT scan), newer protocol, sort of TCP/UDP blend, scan works like -sS
+"You send an INIT chunk, as if you are going to open a real association and then wait" 
+| INIT-ACK chunk: open.
+| ABORT chunk: indicative of a non-listener. 
+| no response fter several retransmissions: filtered 
+| ICMP unreachable error (type 3, code 0, 1, 2, 3, 9, 10, or 13): also filtered
 
 
 
