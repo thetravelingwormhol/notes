@@ -19,13 +19,6 @@ Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at leas
 TRACING
 -Pn -n --disable-arp-ping --packet-trace -p <P> --reason
 
--T0: Paranoid (slowest, stealthiest)
--T1: Sneaky
--T2: Polite
--T3: Normal
--T4: Aggressive
--T5: Insane (fastest, least stealthy)
-
 Normal output (-oN) with the .nmap file extension
 Grepable output (-oG) with the .gnmap file extension
 XML output (-oX) with the .xml file extension (TO MAKE A WEB PAGE FROM THAT: xsltproc <name>.xml -o <name>.html)
