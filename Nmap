@@ -1,4 +1,7 @@
-                                 | CHEATSHEET |
+nc -nv <IP> <PORT>                                     banner grabbing
+sudo tcpdump -i eth0 host <local> and <remote>         intercept trafic
+
+                                  | CHEATSHEET |
 *TTL and OSes*  (-sn -PE --packet-trace) (on remote hosts)
 Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1.
 TRACING
@@ -16,6 +19,8 @@ Grepable output (-oG) with the .gnmap file extension
 XML output (-oX) with the .xml file extension (TO MAKE A WEB PAGE FROM THAT: xsltproc <name>.xml -o <name>.html)
 -iL <file>                                 scan from list
 
+--stats-every=<#>s/m  << gives updates
+verbosity level: (-v / -vv)
 --packet-trace                             view individual packet's behavior 
 --reason                                   display reason for specific result
 --disable-arp-ping                         self explanitory, might be stealthier IDK
