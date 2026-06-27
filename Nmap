@@ -330,15 +330,10 @@ sudo nmap <IP> -p <ports> -sS -Pn -n --disable-arp-ping --packet-trace
 ACK-SCAN TRACE
 sudo nmap <IP> -p <ports> -sA -Pn -n --disable-arp-ping --packet-trace
 
-===IP ID (the identification field within IP headers) TRICKS===
-*usefull for*
->port scanning (idle scan technique)
->detecting RST packet forgery from FWs and IDSs 
->discerning what source addresses make it through the firewall!
+| UDP scans |
+use -sV along with a UDP scan to find truly open ports 
+--version-intensity 0 can speed this proccess up
 
-
-
-                              
                               | performance |
 (https://nmap.org/book/man-performance.html)
 
