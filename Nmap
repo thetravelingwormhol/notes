@@ -14,23 +14,27 @@ ftp-anon (checks ftp ser. for anon login)
 
 SCRIPT CATEGORIES: vuln, safe, nmap, nmap --script "http-*" (all http vuln. checks)
 
+--------------------------------------------------------------------------------------
+TTL OS DETECTION
 *TTL and OSes*  (-sn -PE --packet-trace) (on remote hosts)
 Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1.
-TRACING
+
+PACKET TRACING
 -Pn -n --disable-arp-ping --packet-trace -p <P> --reason
 
+FILES
 Normal output (-oN) with the .nmap file extension
 Grepable output (-oG) with the .gnmap file extension
 XML output (-oX) with the .xml file extension (TO MAKE A WEB PAGE FROM THAT: xsltproc <name>.xml -o <name>.html)
 -iL <file>                                 scan from list
 
+INFO
 --stats-every=<#>s/m  << gives updates
 verbosity level: (-v / -vv)
 --packet-trace                             view individual packet's behavior 
 --reason                                   display reason for specific result
---disable-arp-ping                         self explanitory, might be stealthier IDK
--PE                                        only send ICMP echo requests (dropped by most firewalls)
 
+BASIC HOST DISCOV.
 -sn                                        disable port scanning (uses a combo. of techniques to determine status)
 | grep for | cut -d" " -f5                 output a list of hosts from sn scan
 
@@ -48,9 +52,13 @@ verbosity level: (-v / -vv)
                                             , shows exaxt port state, leaves logs on target)
 
                              === HOST DISCOVERY ===
-nmap -PE -PS80,443,3389 -PP -PU40125,161 -PA21 --source-port 53  Aggressive Host Discovery 1
+PINGS
+--disable-arp-ping                         self explanitory, might be stealthier IDK
+-PE                                        only send ICMP echo requests (dropped by most firewalls)
 
+nmap -PE -PS80,443,3389 -PP -PU40125,161 -PA21 --source-port 53  Aggressive Host Discovery 1
 nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w/ probes
+
 -sn -PR                                     good combo for speedy local net host discovery
 -sU -p 53                                   UDP scan for host discovery
 -sL                                         list scan (reverse DNS lookup)
@@ -277,8 +285,8 @@ IPS: takes specific defensive measures if a potential attack has been detected
 specific patterns are detected, such as a service detection scan, IPS may prevent 
 the pending connection attempts.)
 
-===determining firewall rules===
-SYN (-sS) scans:
+                         =determining firewall rules=
+| SYN (-sS) scans: |
 Because dropped packets and ICMP errors are easily distinguishable from RST (closed)
 packets, Nmap can reliably detect filtered TCP ports from open or closed ones, 
 and it does so automatically.
@@ -291,22 +299,47 @@ when a a port is marked filtered, it can either be *dropped* or *rejected*
 Net Unreachable, Net Prohibited, Host Unreachable, Host Prohibited, Port Unreachable,
 annd Proto Unreachable
 
+many firewalls are now capable of forging RST packets as though they are 
+coming from the destination host and claiming that the port is closed. (this is 
+uncommon outside port 113) (FORGERY DETECTION: https://nmap.org/book/firewall-ids-packet-forgery.html)
 
+| TCK ACK scans: |
 Nmap's TCP ACK scan (-sA) method is much harder to filter than -sS or -sT scans
 bbecause the firewall cannot determine whether the connection was first established 
 from the external network or the internal network.
 | open and closed ports will both return a RST packet (R): labeled unfiltered, reachable
 | Ports that don't respond, or send certain ICMP error messages back (type 3, code 0, 1, 2, 3, 
 9, 10, or 13): filtered
+NOTE: statefull firewalls can tell if a connection was established internaly in the
+first place, blocking this kind of scan 
 
+STATEFULL OR NO? : ACK scans that mark in many or all scanned ports FILTERED are
+ussualy stateless (barring forgery), while scans with largely filtered ports 
+tend to be stateful 
+
+USES OF UNFILTERED? PORTS
+>determining which IP addresses are in use
+>OS detection tests
+>certain IP ID shenanigans
+>tunneling commands to rootkits installed on the machines
+>determining which ports are open with other scan types
+>sometimes usefull as zombies for an IP ID idle scan.
 
 SYN SCAN TRACE
 sudo nmap <IP> -p <ports> -sS -Pn -n --disable-arp-ping --packet-trace
 ACK-SCAN TRACE
 sudo nmap <IP> -p <ports> -sA -Pn -n --disable-arp-ping --packet-trace
 
+===IP ID (the identification field within IP headers) TRICKS===
+*usefull for*
+>port scanning (idle scan technique)
+>detecting RST packet forgery from FWs and IDSs 
+>discerning what source addresses make it through the firewall!
+
+
+
                               
-                               | performance |
+                              | performance |
 (https://nmap.org/book/man-performance.html)
 
 TO AVOID WASTED TIME FINE TUNING:
