@@ -15,6 +15,12 @@ ftp-anon (checks ftp ser. for anon login)
 SCRIPT CATEGORIES: vuln, safe, nmap, nmap --script "http-*" (all http vuln. checks)
 
 --------------------------------------------------------------------------------------
+IP SPOOFING
+-S <decoy-ip>
+-D RND:<# of decoys>
+
+TESTING FIREWALL RULE FOR PORT: -n -Pn -p<P>
+
 TTL OS DETECTION
 *TTL and OSes*  (-sn -PE --packet-trace) (on remote hosts)
 Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1.
@@ -344,9 +350,33 @@ potential attacks automatically
 --detection methods--
 >>using several VPSs' (or vpn configs) can help detect IDSes and IPSes since
 they tend to block IPs
->>
+>>being loud (agressively scanning a single port/service) to see if specific 
+measures are taken
+(if there;s a IPS/IDS, be quieter withscans and in the best case, disguise all interactions 
+with the target network and its services)
 
+===Decoys=== 
+(to get around subnet blocks, or ip blocks)
+Decoys can be used for SYN, ACK, ICMP scans, and OS detection scans.
+we can generate random (RND) a specific number (for example: 5) of IP addresses 
+separated by a colon (:). Our real IP address is then randomly placed between the 
+generated IP addresses. 
+NOTE: the decoys must be alive
 
+RANDOM DECOY SYNTAX: -D RND:<# of decoys>
+(ex:  sudo nmap <IP> -p <P> -sS -Pn -n --disable-arp-ping --packet-trace -D RND:5) 
+
+SPECIFIC DECOY SYNTAX: -S <decoy-ip>
+(handy for spoofing as another member of the subnet)
+
+CORE ADITIONAL PARS.
+-e <interface> (Ex: -e eth0): to send packets out a specific adapter
+-Pn (disable host discovery): Prevents scan drops if the target doesn't reply to the 
+spoofed IP.
+
+(If you spoof an IP address that is not yours, you may not receive the return 
+packets directly. You must use an additional tool (like tcpdump or Wireshark) on 
+the local network to capture the responses.)
 
                               | performance |
 (https://nmap.org/book/man-performance.html)
