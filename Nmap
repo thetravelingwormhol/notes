@@ -20,13 +20,11 @@ IP SPOOFING
 -D RND:<# of decoys>
 
 TESTING FIREWALL RULE FOR PORT: -n -Pn -p<P>
+PACKET TRACING: -Pn -n --disable-arp-ping --packet-trace -p <P> --reason
 
 TTL OS DETECTION
 *TTL and OSes*  (-sn -PE --packet-trace) (on remote hosts)
 Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1.
-
-PACKET TRACING
--Pn -n --disable-arp-ping --packet-trace -p <P> --reason
 
 FILES
 Normal output (-oN) with the .nmap file extension
@@ -291,7 +289,7 @@ IPS: takes specific defensive measures if a potential attack has been detected
 specific patterns are detected, such as a service detection scan, IPS may prevent 
 the pending connection attempts.)
 
-                         =determining firewall rules=
+===determining firewall rules===
 | SYN (-sS) scans: |
 Because dropped packets and ICMP errors are easily distinguishable from RST (closed)
 packets, Nmap can reliably detect filtered TCP ports from open or closed ones, 
@@ -340,7 +338,7 @@ sudo nmap <IP> -p <ports> -sA -Pn -n --disable-arp-ping --packet-trace
 use -sV along with a UDP scan to find truly open ports 
 --version-intensity 0 can speed this proccess up
 
-                             ===IDS/IPS DETECTION===
+===IDS/IPS DETECTION===
 detecting these is much more difficult since they're passive traffic monitoring systems
 >>IDS systems  examine all connections btwn hosts. packets w/ defined contents or specs 
 trigger an alert to the admin 
@@ -377,6 +375,16 @@ spoofed IP.
 (If you spoof an IP address that is not yours, you may not receive the return 
 packets directly. You must use an additional tool (like tcpdump or Wireshark) on 
 the local network to capture the responses.)
+
+===DNS Proxying===
+>>By default, Nmap performs a reverse DNS resolution The DNS queries are made over the 
+UDP port 53 though TCP port 53 is increasingly used for DNS requests
+>>specifing DNS servers ourselves (--dns-server <ns>,<ns>) can be fundamental when in
+a demilitarized zone (DMZ) The company's DNS servers are usually more trusted than 
+those from the Internet. So, for example, we could use them to interact with the hosts 
+of the internal network. 
+>>As another example, we can use TCP port 53 as a source port (--source-port) for 
+our scans our TCP packets will be trusted and passed through.
 
                               | performance |
 (https://nmap.org/book/man-performance.html)
