@@ -326,6 +326,13 @@ IPS: takes specific defensive measures if a potential attack has been detected
 specific patterns are detected, such as a service detection scan, IPS may prevent 
 the pending connection attempts.)
 
+===ruling out rate limiting for filtered ports===
+You "can verify whether rate limiting is the cause by running a  (-n -sS -T4 -Pn --reason)
+scan  and seeing if the host unreachable messages come for exactly the same set of ports.
+If the ports  are the same, it may be a specific port-based filter. If Nmap receives 
+host-unreachable messages for different ports each time, rate limiting is likely the 
+cause."
+
 ===determining firewall rules===
 | SYN (-sS) scans: |
 Because dropped packets and ICMP errors are easily distinguishable from RST (closed)
