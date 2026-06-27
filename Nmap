@@ -61,6 +61,7 @@ BASIC HOST DISCOV.
 PINGS
 --disable-arp-ping                         self explanitory, might be stealthier IDK
 -PE                                        only send ICMP echo requests (dropped by most firewalls)
+-n -sn -PE                                 good canned ping scan
 
 nmap -PE -PS80,443,3389 -PP -PU40125,161 -PA21 --source-port 53  Aggressive Host Discovery 1 (https://nmap.org/book/host-discovery-strategies.html#host-discovery-ideal-probes)
 nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w/ probes 
@@ -89,9 +90,16 @@ TCP or UDP probes (-PS, -PA, or -PU)
 -sF --scanflags PSH             PSH scan
 -sW                             TCP Window scan
 
+FTP BOUNCE
+-b <FTP server>                 
+OR -b <username>:<password>@<server>:<port> 
+you may omit <username>:<password>, in which case anonymous login credentials are used
+
 -g <port>                       source port manipulation (try 53,20,88,67)
 -6 <domain name>                IPv6 scan
-
+--spoof-mac                     spoof MAC adress (0 for random Ex.s: Apple, 0, 01:02:03:04:05:06, deadbeefcafe, 0020F2, and Cisco.)
+                                (USE: --send-eth FOR THIS ONE) (only affects raw packet scans such as SYN scan or OS detection,)
+                                   
 FRAGMENTATION (sniff to see if OS is actualy doing it, only works w/ basic scans)
 -f                              fragment packets into 8 byte pieces (every -f adds 8 bytes)
 --mtu                           maximum fragment data bytes (must be a multiple of eight)
@@ -104,8 +112,6 @@ fragment other tools and exploits used to attack the host.)
                     (to find a zombie, use a command like sudo nmap -sA -O -v <IP> 
                     or nping -c 5 --delay 1 -p 80 --tcp <target>
                      to see if it has a Incremental IPID)
-
-
 
 
                                    | TIPS |
