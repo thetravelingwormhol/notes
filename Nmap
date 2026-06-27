@@ -15,7 +15,7 @@ ftp-anon (checks ftp ser. for anon login)
 SCRIPT CATEGORIES: vuln, safe, nmap, nmap --script "http-*" (all http vuln. checks)
 
 --------------------------------------------------------------------------------------
-SPOOFING AND DNS
+IP SPOOFING AND DNS PROXYING
 -S <decoy-ip>
 -D RND:<# of decoys>
 --source-port <port> (53 is good for dns proxying)
