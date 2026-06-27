@@ -79,6 +79,20 @@ nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w
 
 TCP or UDP probes (-PS, -PA, or -PU)
 
+                             ===Firewall Evasion=== 
+(1st 3 exploit loophole in the TCP RFC to differentiate between open and closed ports)
+(1st 3 tends to work on most Unix-based sys.s)
+-sF                             FIN scan (good w/ some stateless firewalls)
+-sN                             NULL scan
+-sX                             Xmas scan
+-sS --scanflags SYNFIN          SYN/FIN scan  
+-sF --scanflags PSH             PSH scan
+-sW                             TCP Window scan
+
+-g <port>                       source port manipulation (try 53,20,88,67)
+-6 <domain name>                IPv6 scan
+
+
                                    | TIPS |
 >run w/ sudo
 >save every scan
