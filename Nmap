@@ -334,6 +334,20 @@ sudo nmap <IP> -p <ports> -sA -Pn -n --disable-arp-ping --packet-trace
 use -sV along with a UDP scan to find truly open ports 
 --version-intensity 0 can speed this proccess up
 
+                             ===IDS/IPS DETECTION===
+detecting these is much more difficult since they're passive traffic monitoring systems
+>>IDS systems  examine all connections btwn hosts. packets w/ defined contents or specs 
+trigger an alert to the admin 
+>>IPS systems independently take measures configured by the admin to prevent 
+potential attacks automatically
+
+--detection methods--
+>>using several VPSs' (or vpn configs) can help detect IDSes and IPSes since
+they tend to block IPs
+>>
+
+
+
                               | performance |
 (https://nmap.org/book/man-performance.html)
 
