@@ -62,8 +62,8 @@ PINGS
 --disable-arp-ping                         self explanitory, might be stealthier IDK
 -PE                                        only send ICMP echo requests (dropped by most firewalls)
 
-nmap -PE -PS80,443,3389 -PP -PU40125,161 -PA21 --source-port 53  Aggressive Host Discovery 1
-nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w/ probes
+nmap -PE -PS80,443,3389 -PP -PU40125,161 -PA21 --source-port 53  Aggressive Host Discovery 1 (https://nmap.org/book/host-discovery-strategies.html#host-discovery-ideal-probes)
+nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w/ probes 
 
 -sn -PR                                     good combo for speedy local net host discovery
 -sU -p 53                                   UDP scan for host discovery
@@ -79,7 +79,7 @@ nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w
 
 TCP or UDP probes (-PS, -PA, or -PU)
 
-                             ===Firewall Evasion=== 
+                             ===Firewall Evasion=== (IP ID games: https://nmap.org/book/determining-firewall-rules.html)
 (1st 3 exploit loophole in the TCP RFC to differentiate between open and closed ports)
 (1st 3 tends to work on most Unix-based sys.s)
 -sF                             FIN scan (good w/ some stateless firewalls)
@@ -91,6 +91,13 @@ TCP or UDP probes (-PS, -PA, or -PU)
 
 -g <port>                       source port manipulation (try 53,20,88,67)
 -6 <domain name>                IPv6 scan
+
+-Pn <Zombie> <Target> -sI       Idle Scan (TARGET MUST BE COMPLETELY IDLE) (https://nmap.org/book/idlescan.html)
+                    (to find a zombie, use a command like sudo nmap -sA -O -v <IP> 
+                    or nping -c 5 --delay 1 -p 80 --tcp <target>
+                     to see if it has a Incremental IPID)
+
+
 
 
                                    | TIPS |
