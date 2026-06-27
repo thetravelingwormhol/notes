@@ -95,6 +95,7 @@ FTP BOUNCE
 OR -b <username>:<password>@<server>:<port> 
 you may omit <username>:<password>, in which case anonymous login credentials are used
 
+--ip-options "L <IP>"           loose-source-route packets through machine(s) (multiple ips can be specified if seperated by spaces) this specifies machines to be on the route
 -g <port>                       source port manipulation (try 53,20,88,67)
 -6 <domain name>                IPv6 scan
 --spoof-mac                     spoof MAC adress (0 for random Ex.s: Apple, 0, 01:02:03:04:05:06, deadbeefcafe, 0020F2, and Cisco.)
