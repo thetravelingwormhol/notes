@@ -111,8 +111,8 @@ fragment other tools and exploits used to attack the host.)
 -Pn <Zombie> <Target> -sI       Idle Scan (TARGET MUST BE COMPLETELY IDLE) (https://nmap.org/book/idlescan.html)
                     (to find a zombie, use a command like sudo nmap -sA -O -v <IP> 
                     or nping -c 5 --delay 1 -p 80 --tcp <target>
-                     to see if it has a Incremental IPID)
-
+                    to see if it has a Incremental IPID, or just test macines to
+                    see if they work)
 
                                    | TIPS |
 >run w/ sudo
