@@ -15,7 +15,7 @@ ftp-anon (checks ftp ser. for anon login)
 SCRIPT CATEGORIES: vuln, safe, nmap, nmap --script "http-*" (all http vuln. checks)
 
 --------------------------------------------------------------------------------------
-DISABLING THINGS
+DISABLING THINGS (-Pn -n --disable-arp-ping)
 -Pn	Disables ICMP Echo requests.
 -n	Disables DNS resolution.
 --disable-arp-ping	Disables ARP ping.
@@ -30,7 +30,7 @@ TESTING FIREWALL RULE FOR PORT: -n -Pn -p<P>
 PACKET TRACING: -Pn -n --disable-arp-ping --packet-trace -p <P> --reason
 
 TTL OS DETECTION
-*TTL and OSes*  (-sn -PE --packet-trace) (on remote hosts)
+*TTL and OSes*  (-sn -PE --packet-trace --traceroute) (on remote hosts)
 Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1.
 
 FILES
