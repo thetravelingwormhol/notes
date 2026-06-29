@@ -82,12 +82,14 @@ nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w
 TCP or UDP probes (-PS, -PA, or -PU)
 
 ===Firewall Evasion===  (https://nmap.org/book/firewall-subversion.html) (https://nmap.org/book/man-bypass-firewalls-ids.html) (IP ID games: https://nmap.org/book/determining-firewall-rules.html)
+RULING OUT UDP
+-sU -p<port> (good for DNS servers?)
+
 IP SPOOFING AND DNS PROXYING
 -S <decoy-ip>
 -D RND:<# of decoys>    (use -sS does not work with UDP scans, most ICMP ping types? or TCP connect scans -sT, or version or OS detection) (can be a SYN flood, 128 max)
 --source-port <port> (53 is good for dns proxying)
 --dns-server <ns>,<ns> (specify DNS server)
-
 
 (1st 3 exploit loophole in the TCP RFC to differentiate between open and closed ports)
 (1st 3 tends to work on most Unix-based sys.s)
