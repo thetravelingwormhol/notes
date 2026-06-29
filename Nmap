@@ -85,6 +85,7 @@ TCP or UDP probes (-PS, -PA, or -PU)
 ===Firewall Evasion===  (https://nmap.org/book/firewall-subversion.html) (https://nmap.org/book/man-bypass-firewalls-ids.html) (IP ID games: https://nmap.org/book/determining-firewall-rules.html)
 RULING OUT UDP
 -sU -p<port> (good for DNS servers?)
+-sUV    (UDP+service version detection)
 
 IP SPOOFING AND DNS PROXYING
 -S <decoy-ip>
