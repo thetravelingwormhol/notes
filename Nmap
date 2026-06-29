@@ -15,6 +15,11 @@ ftp-anon (checks ftp ser. for anon login)
 SCRIPT CATEGORIES: vuln, safe, nmap, nmap --script "http-*" (all http vuln. checks)
 
 --------------------------------------------------------------------------------------
+DISABLING THINGS
+-Pn	Disables ICMP Echo requests.
+-n	Disables DNS resolution.
+--disable-arp-ping	Disables ARP ping.
+
 IP SPOOFING AND DNS PROXYING
 -S <decoy-ip>
 -D RND:<# of decoys>
