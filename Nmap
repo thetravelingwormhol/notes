@@ -31,8 +31,8 @@ PACKET TRACING: -Pn -n --disable-arp-ping --packet-trace -p <P> --reason
 
 TTL OS DETECTION
 *TTL and OSes*  (-sn -PE --packet-trace --traceroute) (on remote hosts)
-Linux uses 64, Windows 128 and Routers 255. Every Hop reduces the TTL by at least 1 for their
-outgoing packets.
+Linux/macOS/BSD uses 64, Windows 128 and Routers/switches/firewalls 255. Every Hop reduces the TTL by at 
+least 1 for their outgoing packets.
 
 FILES
 Normal output (-oN) with the .nmap file extension
