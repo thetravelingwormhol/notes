@@ -19,6 +19,7 @@ DISABLING THINGS (-Pn -n --disable-arp-ping)
 -Pn	Disables ICMP Echo requests.
 -n	Disables DNS resolution.
 --disable-arp-ping	Disables ARP ping.
+--osscan-limit (disable OS scans against non-promising targets)
 
 IP SPOOFING AND DNS PROXYING
 -S <decoy-ip>
