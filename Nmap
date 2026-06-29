@@ -3,7 +3,8 @@ sudo tcpdump -i eth0 host <local> and <remote>         intercept trafic
 
                                   | CHEATSHEET |
 SEARCHING SCRIPS EX. : nmap --script-help "http-*"
-SCRIPTS: banner, hostmap-crtsh (uses Certificate Transparency logs to find subdomains tied to a target.)
+SCRIPTS: (USAGE: --script=<comma-seperated_script_names_or_categories>)
+banner, hostmap-crtsh (uses Certificate Transparency logs to find subdomains tied to a target.)
 dns-brute (subdomain BF) http-enum (web dir enum.), http-headers (http server headers),
 http-robots.txt (parses rbts.txt for paths), http-brute (brute forces web forms), 
 smb-os-discovery (windows info), smb-enum-shares (lists net. shares), 
