@@ -130,6 +130,7 @@ IDLE SCAN
                                    | TIPS |
 >run w/ sudo
 >save every scan
+>nmap can miss things (for ex. the OS may be revealed in service versions but its  is diffrent) 
                                    | INTRO |
 ===OVERVIEW===
 |scanning techniques|
