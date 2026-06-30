@@ -40,10 +40,17 @@ storage burden on the web server
 >>searching for buckets on https://grayhatwarfare.com/ (many companies also use abbreviations of the company name)
 (searching for leaked private and public SSH Keys (keyword "id_rsa") on there can be very handy)
 
-
 ===getting info on infastructure===
 >>run the host through https://domain.glass/
 
+                                        | staff |
+Searching for and identifying employees on social media platforms can also reveal a lot about the teams' 
+infrastructure and makeup.  This, in turn, can lead to us identifying which technologies, programming
+languages, and even software applications are being used.
+>>employees can be found on business networks like LinkedIn or Xing
+>>Job postings from companies can also tell us a lot about their infrastructure
+>>learning as much as possible about tech. in use, its vulerabilities (like OWASP Top10 for the specific tech.)
+and best practices can be 
 
                                 | Enumeration Principles |
 Enumeration: the gathering of info using active (ex: scans) or passive (ex: 3rd-party providers)
