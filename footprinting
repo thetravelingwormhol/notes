@@ -40,12 +40,14 @@ a reason. Understand the functions and potential results for these services. Lea
 4.) Processes
 The internal processes, sources, and destinations associated with the services. There's a process  for 
 every bit of data processed by a systemm and every task done by a process has at least one source and 
-1 destination.
+1 destination. Understand these factors and find the dependencies between them.
 5. ) Privileges
-The internal permissions and privileges to the accessible services.
+The internal permissions and privileges to the accessible services. Look for overlooked and usefull 
+privileges you have.
 (Groups, Users, Permissions, Restrictions, Environment)
 6.) OS Setup
 Internal components and systems setup.
 (OS Type, Patch Level, Network config, OS Environment, Configuration files, sensitive private files)
+
 
 
