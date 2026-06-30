@@ -1,1 +1,36 @@
+                          | ftp overview |
+*one of the oldest protocols
+*on application layer of TCP/IP protocol stack like HTTP and POP
+*like the others, it works w/ the support of browsers / email clients
+
+===PROTOCOL OVERVIEW===
+*TCP port 21 is opened first to allow client and server to communicate,
+this is the control channel. Client sends commands, server sends back
+status codes.
+*Next a data channel is opened on TCP port 20. Used only for data, pro-
+ocol watches for errors. Transport can be resumed if connection is broken.
+===ACTIVE VS PASSIVE FTP===
+>> Active: client opens command channel, sends "PORT x" command,
+server then opens data channel on port x. (simpler, 
+efficient on trusted nets, has firewall and security issues since client has to 
+open ports and firewall may reject the incoming connection)
+>>Passive: Client sends a PASV command over cntrl cnction, recieves server 
+IP address and server port #. Client then opens data chennel from an arbitrary
+client port. (DEFAULT MODE for browsers)
+===1998 Update===
+Updated to support IPv6, updated passive mode to "extended passive mode":
+*Server reponds over cntrl cnction w/ 3-digit status codes in ASCII w/ optional
+text message for human readability. (Ex.s: "200" or "200 OK")
+*An ongoing transfer can be aborted w/ interrupt message over cntrl connection
+===Extended Passive Mode===
+>>client sends EPSV command so the server opens a random port
+>>server seplies w/ "229 Entering Extended Passive Mode" followed by port #
+>>client assumes same IP address is used
+===commands and status codes===
+>>cmnds arn't all consistently implemented on the server so status codes are needed
+>>LIST OF STATUS CODES: https://en.wikipedia.org/wiki/List_of_FTP_server_return_codes
+                            ===IMPORTANT DETAILS===
+*its a clear text protocol which can be sniffed 
+*may allow anonymous FTP which allows uplouds and downloads w/out a pswd.
+
 
