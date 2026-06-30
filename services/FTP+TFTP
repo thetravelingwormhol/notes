@@ -33,4 +33,37 @@ text message for human readability. (Ex.s: "200" or "200 OK")
 *its a clear text protocol which can be sniffed 
 *may allow anonymous FTP which allows uplouds and downloads w/out a pswd.
 
+                              | TFTP |
+Trivial File Transfer Protocol is simpler than FTP and performs file transfers btwn
+client + server processes
+>>does not provide user authentication
+>>uses UDP and relys on UDP-assisted app. layer recovery for reliability
+>>sets limits soley based on read and write permisions of file on OS
+>>practically only used in directories w/ files that are shared to all users and 
+can be read and written to globaly
+>>may only be used on local and protected nets.
+===TFTP COMMANDS===
+connect:	Sets the remote host, and optionally the port, for file transfers.
+get:	Transfers a file or set of files from the remote host to the local host.
+put:	Transfers a file or set of files from the local host onto the remote host.
+quit:	Exits tftp.
+status:	Shows the current status of tftp, including the current transfer mode 
+(ascii or binary), connection status, time-out value, and so on.
+verbose:	Turns verbose mode, which displays additional information during file 
+transfer, on or off.
+**NOTE: TFTP does not have dir. listing functionality like the FTP client does
+  
+                      | Defualt Configuration |
+===vsFTPd===
+>>1 of T most used FTP severs on Linux-based distros
+>>default configuration found in /etc/vsftpd.conf (some things are pre-set)
+>>install: []$ sudo apt install vsftpd
+>>view all config options in manual: http://vsftpd.beasts.org/vsftpd_conf.html
+>>view important things on config file: []$ cat /etc/vsftpd.conf | grep -v "#"
+>>there's a file called /etc/ftpusers that we also need to pay attention to, as 
+this file is used to deny certain users access to the FTP service
+==-
+
+
+
 
