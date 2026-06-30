@@ -1,1 +1,41 @@
+                                | Enumeration Principles |
+Enumeration: the gathering of info using active (ex: scans) or passive (ex: 3rd-party providers)
+means
+OSINT: a procedure distinct from enumeration that should be done separately, based on  
+passive info gathering and only passive info gathering
+
+info. sources: domains, IP adresses, accessible services, and more
+
+targets: distinct entities on the clients infastructure
+services and protocols: used by targets, usualy for communication between customers, infastructure,
+and org. employees
+
+THE FIRST STEP: gaining an understanding of the company's functionality as a whole, including its
+>strucure >the services it uses and provides >the third part vendors it uses >possible security 
+measures in place >AND MUCH MORE
+THE GOAL AT THIS STAGE IS TO FIND SYSTEMS AND VECTORS, NOT EXPLOIT ANYTHING
+1.	There is more than meets the eye. Consider all points of view.
+2.	Distinguish between what we see and what we do not see.
+3.	There are always ways to gain more information. Understand the target.
+
+                               | Enumeration Methodology |
+MAIN LEVELS OF ENUM.
+>Infrastructure-based enumeration
+>Host-based enumeration
+>OS-based enumeration
+
+                                  ===MAIN SUB-LEVELS===
+1.) Internet Presence
+Internet presence and externally accessible infrastructure.
+(Domains, Subdomains, vHosts, ASN, Netblocks, IP Addresses, Cloud Instances, Security Measures)
+2.) Gateway
+The possible security measures to protect the company's external and internal infrastructure.
+(Firewalls, DMZ, IPS/IDS, EDR, Proxies, NAC, Network Segmentation, VPN, Cloudflare)
+3.) Accessible Services
+Accessible interfaces and services that are hosted externally or internally.
+(Service Type, Functionality, Configuration, Port, Version, Interface)
+
+
+
+
 
