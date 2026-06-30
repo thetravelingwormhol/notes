@@ -1,3 +1,16 @@
+                                  | Domain Information |
+Doman enumeration is passive and should be done holistically to find the company's entire presence 
+on the web. 
+1) *Basic Understanding* 
+Dig through main website (to help get an idea of their structure and what tech they might rely on)
+Look at the website and organization through a developer's point of view.
+2) *Online Presence* 
+Get 1st impression of org.s presence on the web. 
+>>main website SSL certificate (can contain multiple domains)
+>>https://crt.sh/ (certificate transparency database) (curl -s https://crt.sh/\?q\=<domain>\&output\=json | jq .
+>>
+
+
                                 | Enumeration Principles |
 Enumeration: the gathering of info using active (ex: scans) or passive (ex: 3rd-party providers)
 means
@@ -48,6 +61,8 @@ privileges you have.
 6.) OS Setup
 Internal components and systems setup.
 (OS Type, Patch Level, Network config, OS Environment, Configuration files, sensitive private files)
+
+
 
 
 
