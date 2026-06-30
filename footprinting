@@ -26,16 +26,26 @@ MAIN LEVELS OF ENUM.
 
                                   ===MAIN SUB-LEVELS===
 1.) Internet Presence
-Internet presence and externally accessible infrastructure.
+Internet presence and externally accessible infrastructure. Focus on finding target systems and 
+interfaces at this level.
 (Domains, Subdomains, vHosts, ASN, Netblocks, IP Addresses, Cloud Instances, Security Measures)
 2.) Gateway
 The possible security measures to protect the company's external and internal infrastructure.
+Here try to understand the interface of a target, how its protected, and where its located on the network.
 (Firewalls, DMZ, IPS/IDS, EDR, Proxies, NAC, Network Segmentation, VPN, Cloudflare)
 3.) Accessible Services
-Accessible interfaces and services that are hosted externally or internally.
+Accessible interfaces and services that are hosted externally or internally. Most if not all are there for 
+a reason. Understand the functions and potential results for these services. Learn how they work.
 (Service Type, Functionality, Configuration, Port, Version, Interface)
-
-
-
+4.) Processes
+The internal processes, sources, and destinations associated with the services. There's a process  for 
+every bit of data processed by a systemm and every task done by a process has at least one source and 
+1 destination.
+5. ) Privileges
+The internal permissions and privileges to the accessible services.
+(Groups, Users, Permissions, Restrictions, Environment)
+6.) OS Setup
+Internal components and systems setup.
+(OS Type, Patch Level, Network config, OS Environment, Configuration files, sensitive private files)
 
 
