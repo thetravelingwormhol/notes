@@ -24,6 +24,19 @@ dig any <domain>
 (looking through the third parties on the output can provide valuable insight into the org's digital 
 infastructure, like which email providers, password managers, and document managment software it uses)
 
+                                    | Cloud Resources |
+Cloud providers like Amazon (AWS), Google (GCP), and Microsoft (Azure) are an esential part of modern 
+digital infastructure. The configurations made by the administrators may nevertheless make the company's
+cloud resources vulnerable. This often starts with the S3 buckets (AWS), blobs (Azure), cloud storage 
+(GCP), which can be accessed without authentication if configured incorrectly. 
+
+===finding cloud storage===
+>>cloud storage may be in the DNS list from earlier 
+>>google dorking:
+intext: <relevant name(s)> inurl: amazonaws.com
+
+
+
                                 | Enumeration Principles |
 Enumeration: the gathering of info using active (ex: scans) or passive (ex: 3rd-party providers)
 means
