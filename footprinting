@@ -51,6 +51,10 @@ languages, and even software applications are being used.
 >>Job postings from companies can also tell us a lot about their infrastructure
 >>learning as much as possible about tech. in use, its vulerabilities (like OWASP Top10 for the specific tech.)
 and best practices can be 
+>>github projects made by staff
+
+                                            | FTP |
+
 
                                 | Enumeration Principles |
 Enumeration: the gathering of info using active (ex: scans) or passive (ex: 3rd-party providers)
