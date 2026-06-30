@@ -32,9 +32,17 @@ cloud resources vulnerable. This often starts with the S3 buckets (AWS), blobs (
 
 ===finding cloud storage===
 >>cloud storage may be in the DNS list from earlier 
->>google dorking:
-intext: <relevant name(s)> inurl: amazonaws.com
+>>google dorking (search these):
+intext:<relevant name(s)> inurl:amazonaws.com
+intext:<relevant name(s)> inurl:blob.core.windows.net
+>>org. website source code: links to cloud-stored files are common in websites to reduce the
+storage burden on the web server 
+>>searching for buckets on https://grayhatwarfare.com/ (many companies also use abbreviations of the company name)
+(searching for leaked private and public SSH Keys (keyword "id_rsa") on there can be very handy)
 
+
+===getting info on infastructure===
+>>run the host through https://domain.glass/
 
 
                                 | Enumeration Principles |
