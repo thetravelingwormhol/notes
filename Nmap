@@ -1,4 +1,5 @@
 nc -nv <IP> <PORT>                                     banner grabbing
+ncat -nv --source-port <port> <ip> <port>              banner grabbing from specific port
 sudo tcpdump -i eth0 host <local> and <remote>         intercept trafic
 
                                   | CHEATSHEET |
@@ -82,7 +83,8 @@ nmap -PS22,80,443 -PA21,23,80 -PU53 -PE [targets]  Aggressive Host Discovery 2 w
 
 TCP or UDP probes (-PS, -PA, or -PU)
 
-===Firewall Evasion===  (https://nmap.org/book/firewall-subversion.html) (https://nmap.org/book/man-bypass-firewalls-ids.html) (IP ID games: https://nmap.org/book/determining-firewall-rules.html)
+                                        = ===Firewall Evasion=== =
+(https://nmap.org/book/firewall-subversion.html) (https://nmap.org/book/man-bypass-firewalls-ids.html) (IP ID games: https://nmap.org/book/determining-firewall-rules.html)
 RULING OUT UDP
 -sU -p<port> (good for DNS servers?)
 -sUV    (UDP+service version detection)
