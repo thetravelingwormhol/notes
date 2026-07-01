@@ -2,6 +2,7 @@
 *one of the oldest protocols
 *on application layer of TCP/IP protocol stack like HTTP and POP
 *like the others, it works w/ the support of browsers / email clients
+*port 21 for cntrl, port 20 (on server) for data in active mode
 
 ===PROTOCOL OVERVIEW===
 *TCP port 21 is opened first to allow client and server to communicate,
