@@ -53,7 +53,7 @@ verbose:	Turns verbose mode, which displays additional information during file
 transfer, on or off.
 **NOTE: TFTP does not have dir. listing functionality like the FTP client does
   
-                      | Defualt Configuration |
+                           | FTP Server Configuration |
 ===vsFTPd===
 >>1 of T most used FTP severs on Linux-based distros
 >>default configuration found in /etc/vsftpd.conf (some things are pre-set)
@@ -62,7 +62,61 @@ transfer, on or off.
 >>view important things on config file: []$ cat /etc/vsftpd.conf | grep -v "#"
 >>there's a file called /etc/ftpusers that we also need to pay attention to, as 
 this file is used to deny certain users access to the FTP service
-==-
+===Dangerous Settings===
+anonymous_enable=YES	Allowing anonymous login
+anon_upload_enable=YES	Allowing anonymous to upload files
+anon_mkdir_write_enable=YES	Allowing anonymous to create new directories
+no_anon_password=YES	Do not ask anonymous for password
+anon_root=/home/username/ftp	Directory for anonymous.
+write_enable=YES	Allow the usage of FTP commands: STOR, DELE, 
+RNFR, RNTO, MKD, RMD, APPE, and SITE
+
+===More settings===
+dirmessage_enable=YES	Show a message when they first enter a new directory?
+chown_uploads=YES	Change ownership of anonymously uploaded files?
+chown_username=username	User who is given ownership of anonymously uploaded files.
+local_enable=YES	Enable local users to login?
+chroot_local_user=YES	Place local users into their home directory?
+chroot_list_enable=YES	Use a list of local users that will be placed in their 
+home directory?
+
+hide_ids=YES	All user and group information in directory listings will be 
+displayed as "ftp". (hides local usernames. makes identifying file rights harder
+and would make brute-force attacks on services like SSH and FTP much less 
+practical if solutions like fail2ban didn't already do that)
+ls_recurse_enable=YES	Allows the use of recurse listings. 
+
+                            |===FTP server use===|
+ANONYMOUS LOGIN: []$ ftp <ip>
+GET SERVER SETTINGS OVERVIEW: ftp> status
+SHOW MORE DETAILED OUTPUT: ftp> debug AND ftp> trace
+LIST FILES RECURSIVLY: ftp> ls -R
+UPLOAD FILE: ftp> put <file>
+DOWNLOAD FILE: ftp> get <dir name>\ <file>
+DOWNLOAD ALL FILES: wget -m --no-passive ftp://anonymous:anonymous@<ip>
+OR
+wget -m ftp://anonymous:anonymous@<ip>
+EXIT: exit
+
+inspect downloaded files localy: []$ tree .
+
+                             | Footprinting FTP |
+===NMAP===
+UPDATE SCRIPTS: []$ sudo nmap --script-updatedb
+FIND NMAP FTP SCRIPTS: []$ find / -type f -name ftp* 2>/dev/null | grep scripts
+SCANNING FOR AND FOOTPRINTING FTP SERVICES (on port 21 at least): 
+[]$ sudo nmap -sV -p21 -sC -A <ip>
+VIEW NMAP's COMMANDS AND USED PORTS: --script-trace
+
+*the scripts* 
+ftp-anon | Checks for anon logins. If allowed, gets a directory listing of the root 
+directory and highlights writeable files.
+
+
+
+
+
+
 
 
 
