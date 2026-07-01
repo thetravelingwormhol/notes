@@ -111,7 +111,20 @@ VIEW NMAP's COMMANDS AND USED PORTS: --script-trace
 *the scripts* 
 ftp-anon | Checks for anon logins. If allowed, gets a directory listing of the root 
 directory and highlights writeable files.
-
+ftp-syst |, executes the STAT command, which displays information about the FTP 
+server status. This includes configurations as well as the version of the FTP server.
+===BASIC SERVICE INTERACTION===
+BANNER
+[]$ nc -nv 10.129.14.136 21
+TELNET 
+[]$ telnet 10.129.14.136 21
+===if the FTP server runs with TLS/SSL encryption===
+[]$ openssl s_client -connect 10.129.14.136:21 -starttls ftp
+(shows SSL certificate)
+"the SSL certificate allows us to recognize the hostname, for example, and in most 
+cases also an email address for the organization or company. In addition, if the 
+company has several locations worldwide, certificates can also be created for specific
+locations, which can also be identified using the SSL certificate."
 
 
 
