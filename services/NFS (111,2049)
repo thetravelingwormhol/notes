@@ -1,3 +1,14 @@
+----------------------------------------------------------------------
                     | Network File System |
 *network file system made by Sun Microsystems
-*same purpose as SMB
+*similar purpose to SMB: to access file systems over a network as if
+they were local
+*uses an entirely diffrent protocol to SMB
+*used between Linux and Unix systems
+*"NFS" is an internet standard that governs the procedures in a 
+distributed file system, the protocol is just named after it
+                       | Versions |
+*long-lived NFS protocol version 3.0 (NFSv3), authenticates the client
+computer, while with NFSv4, the user must authenticate 
+  
+
