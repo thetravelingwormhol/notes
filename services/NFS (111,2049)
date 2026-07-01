@@ -89,7 +89,7 @@ all required ports.)
                         | MOUNTING SHARES |
 LIST AVAILABLE SHARES
 []$ showmount -e <ip>
-MOUNTING A NFS SHARE 
+MOUNTING THE NFS SERVER'S SHARES
 []$ mkdir target-NFS
 []$ sudo mount -t nfs <ip>:/ ./target-NFS/ -o nolock
 
