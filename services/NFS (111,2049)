@@ -88,10 +88,10 @@ all required ports.)
 
                         | MOUNTING A SHARE |
 LIST AVAILABLE SHARES
-[]$ showmount -e 10.129.14.128
+[]$ showmount -e <ip>
 MOUNTING A NFS SHARE 
 []$ mkdir target-NFS
-[]$ sudo mount -t nfs 10.129.14.128:/ ./target-NFS/ -o nolock
+[]$ sudo mount -t nfs <ip>:/ ./target-NFS/ -o nolock
 
 VIEW MOUNTED SHARE CONTENTS
 []$ cd target-NFS
