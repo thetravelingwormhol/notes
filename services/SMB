@@ -24,6 +24,10 @@ are defined by Access Control Lists for USERS and USER GROUPS
 * CIFS is a dialect of SMB, meaning it is a specific implementation of 
 the SMB protocol and it was originally created by Microsoft. It's 
 compatible with newer Windows systems.
+*with version 3, samba could become a member of an Active Directory 
+domain
+*with version 4, Samba provides an A.D. domain controller using 
+the daemons "smbd" and "nmbd" which it controls
                           | SMB versions |
 CIFS: supported by (S.B.) Windows NT 4.0 |	has Communication via Ne-
 tBIOS interface
@@ -34,5 +38,107 @@ SMB 2.1: S.B.	Windows 7, Windows Server 2008 R2 | has locking mechanisms
 SMB 3.0: S.B. Windows 8, Windows Server 2012 | has	Multichannel connect
 -ions, end-to-end encryption, remote storage access
 SMB 3.0.2: S.B.	Windows 8.1, Windows Server 2012 R2
+SMB 3.1.1: S.B.	Windows 10, Windows Server 2016 | has	Integrity checking
+, AES-128 encryption
+                    | Machines In a SMB network |
+*WORKGROUP: a group name that identifies a collection of comp.s and thei
+-r resources on an SMB network. There can be multiple on a net.
+*NetBIOS (Network Basic Input/Output System): an old IBM API for networ-
+ing comp.s provided a blueprint for apps communicating with a small net.
+Assigned macines names using a MetBIOS name Server which has been enha=
+nced to Windows Internet Name Service (WINS)
+                      | Default SAMBA Configuration |
+[global]
+   workgroup = DEV.INFREIGHT.HTB
+   server string = DEVSMB
+   log file = /var/log/samba/log.%m
+   max log size = 1000
+   logging = file
+   panic action = /usr/share/samba/panic-action %d
+
+   server role = standalone server
+   obey pam restrictions = yes
+   unix password sync = yes
+
+   passwd program = /usr/bin/passwd %u
+   passwd chat = *Enter\snew\s*\spassword:* %n\n *Retype\snew\s*\spassword:* %n\n *password\supdated\ssuccessfully* .
+
+   pam password change = yes
+   map to guest = bad user
+   usershare allow guests = yes
+
+[printers]
+   comment = All Printers
+   browseable = no
+   path = /var/spool/samba
+   printable = yes
+   guest ok = no
+   read only = yes
+   create mask = 0700
+
+[print$]
+   comment = Printer Drivers
+   path = /var/lib/samba/printers
+   browseable = yes
+   read only = yes
+   guest ok = no
+
+(includes global settings (for all shares) + two shares that are intende
+-d for printers.)
+
+                    | Some SAMBA Settings |
+
+[sharename]	The name of the network share.
+workgroup = WORKGROUP/DOMAIN | Workgroup that will appear when clients query.
+path = /path/here/	| The directory to which user is to be given access.
+server string = STRING	| The string that will show up when a connection is initiated.
+unix password sync = yes | Synchronize the UNIX password with the SMB password?
+usershare allow guests = yes	| Allow non-authenticated users to access defined share?
+map to guest = bad user	| What to do when a user login request doesn't match a valid UNIX user?
+browseable = yes	| Should this share be shown in the list of available shares?
+guest ok = yes	| Allow connecting to the service without using a password?
+read only = yes	| Allow users to read files only?
+create mask = 0700	| What permissions need to be set for newly created files?
+
+                   | More Dangerous Settings |
+browseable = yes |	Allow listing available shares in the current share?
+read only = no	| Forbid the creation and modification of files?
+writable = yes	| Allow users to create and modify files?
+guest ok = yes	| Allow connecting to the service without using a password?
+enable privileges = yes	| Honor privileges assigned to specific SID?
+create mask = 0777	| What permissions must be assigned to the newly created files?
+directory mask = 0777	| What permissions must be assigned to the newly created directories?
+logon script = script.sh	| What script needs to be executed on the user's login?
+magic script = script.sh	| Which script should be executed when the script gets closed?
+magic output = script.out	| Where the output of the magic script needs to be stored?
+                          
+                            | DIY SAMBA Server |
+CONFIG FILE PATH: /etc/samba/smb.con
+RESTART AND APPLY CHANGES: # sudo systemctl restart smbd
+EXAMPLE SHARE W/ SECURITY SETTINGS:
+[notes]
+    comment = CheckIT
+    path = /mnt/notes/
+
+    browseable = yes
+    read only = no
+    writable = yes
+    guest ok = yes
+
+    enable privileges = yes
+    create mask = 0777
+    directory mask = 0777
+            
+                          | Using smbclient |
+LISTING SHARES: []$ smbclient -N -L //<ip>
+CONNECTING TO SHARE: []$ smbclient //10.129.14.128/notes
+(press enter for the password here)
+GETTING HELP: smb: \> help
+LIST FILES: smb: \> ls
+DOWNLOAD FILES: smb: \> get <file>
+EXECUTING LOCAL SYSTEM COMMANDS (so you don't need a separate window): 
+smb: \> !<command>
+
+
 
 
