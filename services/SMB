@@ -1,0 +1,38 @@
+-----------------------------------------------------------------------
+                              | SMB |
+Does file sharing, printer sharing, network browsing, and inter-process
+communication (through named pipes) over a computer network.
+*client-server protocol   
+*regulates access to files, directories, and other net. resources like 
+printers routers, or net. interfaces 
+*also handles info exchanges btwn different system processes 
+*main use is in windows OSes, in part due to backward compatibility 
+*also used on Linux due to the free Samba project, allowing cross plat-
+form use
+*clients can comminicate w/ other users on net. provided the other user
+-s have the protocol and are using a SMB server app.
+*all communication requires a connection to be established first
+*uses TCP in IP nets., uses 3-way handchake for initial connection,
+TCP also dictates how data is transported    
+                            | SHARES |
+*a SMB server can provide arbitrary parts of its file system as shares
+*access rights (include ones like execute, read, ^ full access) 
+are defined by Access Control Lists for USERS and USER GROUPS
+*ACLs are defined around shares and so are independent of server rights
+                             | SAMBA |
+*implements the Common Internet File System (CIFS) network protocol.
+* CIFS is a dialect of SMB, meaning it is a specific implementation of 
+the SMB protocol and it was originally created by Microsoft. It's 
+compatible with newer Windows systems.
+                          | SMB versions |
+CIFS: supported by (S.B.) Windows NT 4.0 |	has Communication via Ne-
+tBIOS interface
+SMB 1.0: S.B. Windows 2000 | has Direct connection via TCP
+SMB 2.0: S.B  Windows Vista, Windows Server 2008 | has Performance 
+upgrades, improved message signing, and caching feature
+SMB 2.1: S.B.	Windows 7, Windows Server 2008 R2 | has locking mechanisms
+SMB 3.0: S.B. Windows 8, Windows Server 2012 | has	Multichannel connect
+-ions, end-to-end encryption, remote storage access
+SMB 3.0.2: S.B.	Windows 8.1, Windows Server 2012 R2
+
+
