@@ -70,5 +70,13 @@ _________________________________________________________________
        |___ dev.             |__ mail.site.com
        |...
 
+DNS does not only do name-to-IP requests, it also stores and outputs
+aditional info like the e-mail server for the domain or what the 
+domain's name servers are called.
+
+Different DNS records are used for the DNS queries, which all have
+various tasks.
+
+
 
 
