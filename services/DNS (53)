@@ -1,1 +1,74 @@
+---------------------------------------------------------------------
+                          | DNS |
+*resolves computer names into IP addresses
+*does not have a central database, more like a library of phone books
+*DNS info is dristributed over many thousands of name servers
+
+                    | DNS SERVER TYPES |
+===DNS Root Server===
+The root servers of the DNS handle top-level domains (TLD) They are 
+the last instance and so are only requested if the name server does
+not respond. There are only 13 (managed by ICANN)
+===Authoritative Nameserver===
+Only host authority for a specific zone. Asks a root name server if 
+it doesn't know. Provides answers to recursive DNS nameservers.
+===Non-authoritative Nameserver===
+Not responsible for a specific DNS zone. They collect info on the DNS
+zones themselves using recursive or iterative DNS querying.
+===Caching DNS Server===
+Chache information from other name servers for a specified period.
+The authoritative name server determines the length of this period.
+===Forwarding Server===
+These perform only one function: they forward DNS queries to 
+another DNS server.
+===Resolver===
+Not authoritative DNS servers but perform name resolution locally
+in the computer or router.
+
+              |             |   <----> | Root Domain Servers |
+|client| <--> |recursive DNS|   <----> | top level DNS severs |  
+              |  resolver   |   <----> | Authoritative DNS Servers|
+
+RECURSIVE RESOLVER/CACHING SERVER: first stop for your DNS query,
+its address is configured in the client's net. settings. 
+If it has the infromation cached it gives it to the client, if not
+it begins a recusive query begining w/ the root server 
+DNS ROOT NAME SERVER: tells the recursive server where to start
+ex: if its a .net, it will return a top-level domain server for
+.nets to the recursive resolver. The root server may also have the
+answer cached, in which case it will directly hand over the answer.
+
+TLD NAME SERVER: now that the recursive server has a TLD server 
+address it asks it for the correct info, which could be:
+*generic TLDs (gTLDs) – LIke the commonly found .com or .net, but also like new TLDs such as .club or .shop
+*Sponsored TLDs – maintained by a group generally used for specific communities such as ethnicity, geography, and career
+*Non-sponsored TLDs – gTLDs maintained by IANA which are not sponsored
+*Country Code TLDs (ccTLDs) – TLDs specific to a country
+*Internationalized TLDs – TLDs which use native language characters
+
+the TLD server will either have the information cached or send the 
+recursive server the adress to the correct authoritative server 
+to find the IP information there
+
+AUTHORITATIVE NAME SERVER 
+will have the correct IP information, which is passed to the client
+device where it is cached localy 
+
+                      | Encyption and DNS |
+DNS is mainly unencrypted. Meaning local WLAN and internet providers
+can spy on DNS queries. There are many solutions now for this.
+*the defaults are DNS over TLS (DoT) and DNS over HTTPS (DoH)
+*the network protocol DNSCrypt can also encrypt the traffic between 
+the computer and the name server
+
+                       | DNS queries |
+
+TLD        2nd LD                Sub-Domains           Hosts
+_________________________________________________________________
+        ___ net.              __ dev.site.com __ WS01.dev.site.com
+  .  __|___ com.__ site.com _|__ www.site.com
+       |___ dev.             |__ mail.site.com
+       |...
+
+
 
