@@ -113,6 +113,7 @@ magic script = script.sh	| Which script should be executed when the script gets 
 magic output = script.out	| Where the output of the magic script needs to be stored?
                           
                             | DIY SAMBA Server |
+LIST CONNECTIONS AND ACTIVE USERS: smbstatus
 CONFIG FILE PATH: /etc/samba/smb.con
 RESTART AND APPLY CHANGES: # sudo systemctl restart smbd
 EXAMPLE SHARE W/ SECURITY SETTINGS:
@@ -128,16 +129,68 @@ EXAMPLE SHARE W/ SECURITY SETTINGS:
     enable privileges = yes
     create mask = 0777
     directory mask = 0777
-            
+------------------------------------------------------------------------            
                           | Using smbclient |
-LISTING SHARES: []$ smbclient -N -L //<ip>
-CONNECTING TO SHARE: []$ smbclient //10.129.14.128/notes
+CONNECTING AND LISTING SHARES: []$ smbclient -N -L //<ip>
+(uses smbclient null session (-N))
+LOG INTO SHARE ANONYMOUSLY: []$ smbclient //10.129.14.128/notes
 (press enter for the password here)
 GETTING HELP: smb: \> help
 LIST FILES: smb: \> ls
 DOWNLOAD FILES: smb: \> get <file>
 EXECUTING LOCAL SYSTEM COMMANDS (so you don't need a separate window): 
-smb: \> !<command>
+smb: \> !<command> 
+
+                      | FOOTPRINTING SMB SERVICES |
+NMAP: []$ sudo nmap 10.129.14.128 -sV -sC -p139,445
+
+===RPCclient===
+THE RPC PROTOCOL:
+A way for a program to run a function on another computer in a network 
+as if it were local. The client sends the request (with arguments) to
+the server, the server executes the function, and the result is sent 
+back. Works like a normal function in programing. 
+
+START A NULL SESSION: rpcclient -U "" <ip>
+(then hit enter as the password)
+
+HANDY RPCCLIENT REQUESTS
+srvinfo	| Server information.
+enumdomains	| Enumerate all domains that are deployed in the network.
+querydominfo | Provides domain, server, and user information of deployed
+domains.
+netshareenumall |	Enumerates all available shares.
+netsharegetinfo <share> |	Provides information about a specific share.
+enumdomusers | Enumerates all domain users.
+queryuser <RID>	| Provides information about a specific user.
+querygroup <RID> | Provides information about a specific group.
+
+BRUTE FORCING USER RIDs (if "queryuser" is allowed)
+[]$ for i in $(seq 500 1100);do rpcclient -N -U "" <IP> -c "queryuser 0x$(printf '%x\n' $i)" | grep "User Name\|user_rid\|group_rid" && echo "";done
+
+(An alternative to this would be a Python script from Impacket called 
+samrdump.py https://github.com/fortra/impacket/blob/master/examples/samrdump.py)
+
+===SMBmap===
+BASIC NULL SESSION USAGE: smbmap -H <ip>
+
+===CrackMapExec===
+BASIC NULL SESSION USE:
+crackmapexec smb 10.129.14.128 --shares -u '' -p ''
+
+===enum4linux-ng===
+INSTALLATION:
+[]$ git clone https://github.com/cddmp/enum4linux-ng.git
+[]$ cd enum4linux-ng
+[]$ pip3 install -r requirements.txt
+
+USE: []$ ./enum4linux-ng.py 10.129.14.128 -A
+
+
+
+
+
+
 
 
 
