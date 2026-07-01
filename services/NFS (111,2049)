@@ -72,9 +72,64 @@ mount this NFS share and inspect the contents of this folder.)
 ===DANGEROUS SETTINGS===
 rw | Read and write permissions.
 insecure | Ports above 1024 will be used.
-( Malicious actors with unprivileged access on a compromised client can bind their own services to non-privileged ports and trick the server into treating them with higher access)
+(Malicious actors with unprivileged access on a compromised client can bind their own services to non-privileged ports and trick the server into treating them with higher access)
 nohide | prevents child filesystems from being "hidden" when a client mounts a parent directory. recursively mounts hierarchy
 no_root_squash | All files created by root are kept with the UID/GID 0.
+
+                         | FOOTPRINTING |
+===BASIC NMAP SCAN===
+[]$ sudo nmap 10.129.14.128 -p111,2049 -sV -sC
+(The rpcinfo NSE script retrieves a list of all currently running RPC
+services, their names and descriptions, and the ports they use. This 
+lets us check whether the target share is connected to the network on
+all required ports.)
+===SCAN W/ EXTRA NFS SCRIPTS===
+[]$ sudo nmap --script nfs* 10.129.14.128 -sV -p111,2049
+
+                        | MOUNTING A SHARE |
+LIST AVAILABLE SHARES
+[]$ showmount -e 10.129.14.128
+MOUNTING A NFS SHARE 
+[]$ mkdir target-NFS
+[]$ sudo mount -t nfs 10.129.14.128:/ ./target-NFS/ -o nolock
+
+VIEW MOUNTED SHARE CONTENTS
+[]$ cd target-NFS
+[]$ tree .
+
+                      | SHARE PERMISSIONS |
+We will have the opportunity to access the rights and the usernames
+and groups to whom the shown and viewable files belong. Because once 
+we have the usernames, group names, UIDs, and GUIDs, we can create 
+them on our system and adapt them to the NFS share to view and modify
+the files.
+
+===List Contents with Usernames & Group Names===
+[]$ ls -l <path>
+
+===List Contents with UIDs & GUIDs===
+[]$ ls -n <path>
+
+NOTE: if the root_squash option is set, we cannot edit the backup.sh 
+file even as root.
+
+===privilege escalation===
+We can also use NFS for further escalation. For example, if we have 
+access to the system via SSH and want to read files from another folder
+that a specific user can read, we would need to upload a shell to the 
+NFS share that has the SUID of that user and then run the shell via 
+the SSH user.
+
+                     | Unmounting the share |
+[]$ cd ..
+[]$ sudo umount ./target-NFS
+
+
+
+
+
+
+
 
 
 
