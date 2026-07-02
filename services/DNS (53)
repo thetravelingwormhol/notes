@@ -258,7 +258,7 @@ configured differently and, in addition, may be permanent for
 other zones.
 
 DIG - NS Query
-[]$ dig ns <domain> @1<ip>
+[]$ dig ns <domain> @<ip>
 
 ===GETTING THE SERVER'S VERSION===
 Sometimes it is also possible to query a DNS server's version 
