@@ -127,7 +127,12 @@ files:
 1) reverse name resolution files
 
                            | Bind9 |
-Bind9 is DNS server software often used on linux-based distros
+Bind9 is DNS server software often used on linux-based distros.
+It can be configured in a single environment to act as an 
+authoritative name server (hosting and answering requests for your
+own domain zones), a recursive/caching resolver (looking up external
+addresses for your internal network), or both.
+
 its local config file (named.conf) is roughly divided into two
 sections: 
 *the options section (for general settings)
@@ -237,9 +242,9 @@ list of vulnerabilities targeting the BIND9 server:
 https://www.cvedetails.com/product/144/ISC-Bind.html?vendor_id=64
 list of the most popular attacks on DNS servers:
 https://web.archive.org/web/20250329174745/https://securitytrails.com/blog/most-popular-types-dns-attacks
-====================================================
+----------------------------------------------------
 some settings below can cause these vulnerabilities
-====================================================
+----------------------------------------------------
 allow-query |	Defines which hosts are allowed to send requests to the DNS server.
 allow-recursion |	Defines which hosts are allowed to send recursive requests to the DNS server.
 allow-transfer | Defines which hosts are allowed to receive zone transfers from the DNS server.
@@ -273,7 +278,7 @@ DIG - ANY QUERY
 []$ dig any <domain> @<ip>
 
 EXAMPLE OUTPUT
-===========================
+--------------------------------------------
 ; <<>> DiG 9.16.1-Ubuntu <<>> any inlanefreight.htb @10.129.14.128
 ;; global options: +cmd
 ;; Got answer:
@@ -300,7 +305,33 @@ ns.inlanefreight.htb.   604800  IN      A       10.129.34.136
 ;; SERVER: 10.129.14.128#53(10.129.14.128)
 ;; WHEN: So Sep 19 18:42:13 CEST 2021
 ;; MSG SIZE  rcvd: 437
-=====================================
+---------------------------------------------
+
+===ZONE TRANSFERS===
+*Refers to the transfer of zones to another server in DNS, which
+generally happens over TCP port 53. This procedure is abbreviated
+Asynchronous Full Transfer Zone (AXFR).
+*The zone file is almost always kept the same between a company's 
+servers and those files must all be kept in sync, this is done through
+zone transger.
+*Using a secret key rndc-key he servers make sure that they 
+communicate with their own master or slave. 
+*Zone transfer involves the transfer of files or records and the
+detection of discrepancies in the data sets of the involved servers
+*the original data for a zone is located on a DNS sever,
+which is called the "primary" name server for this zone
+*1 or more extra srvrs are usualy used in practice, sometimes it's
+manditory
+*DNS entries are generally only created, modified, or deleted on the
+primary. This can be done by manually editing the relevant zone file 
+or automatically by a dynamic update from a database.
+*slaves are updated to sync with the primary and in turn sync
+their slaves
+
+
+
+
+
 
 
 
