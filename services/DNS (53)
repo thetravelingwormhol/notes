@@ -326,7 +326,44 @@ manditory
 primary. This can be done by manually editing the relevant zone file 
 or automatically by a dynamic update from a database.
 *slaves are updated to sync with the primary and in turn sync
-their slaves
+their slaves 
+*slaves fetch the SOA record of the zone from the master at an inter-
+val called the refresh time, usualy about an hour. if the master's 
+serial number is greater, it knows its out of sync
+
+DIG - AXFR ZONE TRANSFER 
+[]$ dig axfr inlanefreight.htb @10.129.14.128
+
+
+====ALLOW-TRANSFER====
+If the administrator used a subnet for the allow-transfer option
+for testing purposes or as a workaround solution or set it to any,
+everyone would query the entire zone file at the DNS server.
+In addition, other zones can be queried, which may even show 
+*internal IP addresses and hostnames.*
+
+DIG - AXFR ZONE TRANSFER - INTERNAL
+[]$ dig axfr internal.inlanefreight.htb @10.129.14.128
+
+===SUBDOMAIN BRUTE FORCING===
+The individual A records with the hostnames can also be found out
+with the help of a brute-force attack. To do this, we need a list 
+of possible hostnames, which we use to send the requests in order. 
+Such lists are provided, for example, by SecLists.
+
+An option would be to execute a for-loop in Bash that lists these 
+entries and sends the corresponding query to the desired DNS server.
+
+BASH BRUTE FORCE EX.
+[]$ for sub in $(cat /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt);do dig $sub.inlanefreight.htb @10.129.14.128 | grep -v ';\|SOA' | sed -r '/^\s*$/d' | grep $sub | tee -a subdomains.txt;done
+
+===ENUMERATION TOOLS===
+
+DNSenum
+https://github.com/fwaeytens/dnsenum
+
+ex: [/htb]$ dnsenum --dnsserver 10.129.14.128 --enum -p 0 -s 0 -o subdomains.txt -f /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt inlanefreight.htb
+
 
 
 
