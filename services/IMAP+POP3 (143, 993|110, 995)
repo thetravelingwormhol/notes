@@ -47,20 +47,21 @@ auth_anonymous_username	| This specifies the username to be used
                when logging in with the ANONYMOUS SASL mechanism.
 
                       | IMAP Commands |
-LOGIN username password	| User's login.
-LIST "" *	| Lists all directories.
-CREATE "INBOX" | Creates a mailbox with a specified name.
-DELETE "INBOX"	| Deletes a mailbox.
-RENAME "ToRead" "Important"	| Renames a mailbox.
-LSUB "" *	| Returns a subset of names from the set of names that the 
+(NOTE: the 1 in front is for a mandatory command id parameter)
+1 LOGIN username password	| User's login.
+1 LIST "" *	| Lists all directories.
+1 CREATE "INBOX" | Creates a mailbox with a specified name.
+1 DELETE "INBOX"	| Deletes a mailbox.
+1 RENAME "ToRead" "Important"	| Renames a mailbox.
+1 LSUB "" *	| Returns a subset of names from the set of names that the 
 User has declared as being active or subscribed.
-SELECT INBOX	| Selects a mailbox so that messages in the mailbox can
+1 SELECT INBOX	| Selects a mailbox so that messages in the mailbox can
 be accessed.
-UNSELECT INBOX | Exits the selected mailbox.
-FETCH <ID> all | Retrieves data associated with a message in the 
+1 UNSELECT INBOX | Exits the selected mailbox.
+1 FETCH <ID> all | Retrieves data associated with a message in the 
 mailbox.
-CLOSE	| Removes all messages with the Deleted flag set.
-LOGOUT | Closes the connection with the IMAP server.
+1 CLOSE	| Removes all messages with the Deleted flag set.
+1 LOGOUT | Closes the connection with the IMAP server.
 
                      | POP3 Commands |
 USER username |	Identifies the user.
