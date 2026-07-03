@@ -87,7 +87,7 @@ unencrypted? cURL IMAP CONNECTION:
 unencrypted POP3 CONNECTION:
 []$ curl pop3://<host>/ -u "user@example.com:password"
 
-TELNET CONNECTION POP3:
+TELNET CONNECTION POP3 (unencrypted):
 telnet <host> <port>
 
 OpenSSL - TLS Encrypted CONNECTION POP3:
