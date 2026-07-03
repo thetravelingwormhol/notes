@@ -102,6 +102,14 @@ OpenSSL - TLS Encrypted CONNECTION IMAP:
 mail
 2) input an int. for the message ID (1 for the 1st, 2 for the 2nd, 
 ect.)
+
+==fetch message header===
+1 FETCH 1 BODY[HEADER.FIELDS (FROM SUBJECT)]
+
+===fetch message body===
+1 FETCH 1 BODY[TEXT]
+
+
 NOTE: email headers have odd formating, addresses will be broken
 up into users and domains, (ex: "devadmin" "inlanefreight.htb")
 just put them together w/ a @ in the middle for the full one
