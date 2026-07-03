@@ -340,10 +340,12 @@ If the administrator used a subnet for the allow-transfer option
 for testing purposes or as a workaround solution or set it to any,
 everyone would query the entire zone file at the DNS server.
 In addition, other zones can be queried, which may even show 
-*internal IP addresses and hostnames.*
+*internal IP addresses and hostnames!!!*
+NOTE: this is useful for recursive subdomain enumeration and finding
+out which domains/subdomains to brute force for child domains
 
 DIG - AXFR ZONE TRANSFER - INTERNAL
-[]$ dig axfr internal.inlanefreight.htb @10.129.14.128
+[]$ dig axfr <domain/subdomain> @<ip>
 
 ===SUBDOMAIN BRUTE FORCING===
 The individual A records with the hostnames can also be found out
