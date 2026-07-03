@@ -25,13 +25,16 @@ It helps in identifying network issues and managing devices
 *SNMP Manager: The centralized server or application (often a 
 Network Management Station) that polls agents and receives alerts.
 *MIB (Management Information Base):
-structured database used in SNMP
-Takes the form of a text file in a tree hierarchy 
-of devices. Each one has a unique address, name, type, and a
+Structured database used in SNMP, can be read only or writable.
+Takes the form of a text file in a tree hierarchy. 
+??Each one has a unique address, name, type, and a
 description of variables and Object Identifiers (OIDs) a device 
-can share or alter.
+can share or alter.???
 The MIBs do not contain data, but they explain where to find which
 information and what it looks like.
+The SNMP manager also relies on the MIB to decode messages from the 
+agent. Without it, the manager would only see numeric OIDs with 
+no context.
 *OID: represents a node in a hierarchical namespace. its a sequence
 of #s that describe the node's position in the tree, many nodes in
 the OID tree contain nothing except references to lower nodes
@@ -53,6 +56,7 @@ stats). Host Resources
 MIB: Stores information specific to host computers, such as storage
 capacity, running software, and hardware configurations.
 
+====PORTS IN SNMP===
 Port 161: Used by the SNMP agent to receive queries from the 
 manager.
 Port 162: Used by the SNMP manager to receive unsolicited alerts
