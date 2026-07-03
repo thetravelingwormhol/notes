@@ -102,5 +102,8 @@ OpenSSL - TLS Encrypted CONNECTION IMAP:
 mail
 2) input an int. for the message ID (1 for the 1st, 2 for the 2nd, 
 ect.)
+NOTE: email headers have odd formating, addresses will be broken
+up into users and domains, (ex: "devadmin" "inlanefreight.htb")
+just put them together w/ a @ in the middle for the full one
 
 
