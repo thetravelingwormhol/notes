@@ -224,6 +224,10 @@ into a relay server that the recipient trusts
 means it can send fake emails or spoof and read emails
 
                        | FOOTPRINTING |
+LOGING IN WITH TELNET
+1) []$ telnet <ip> <port>
+2) EHLO <ip or hostname>
+
 NMAP
 The default Nmap scripts include smtp-commands, which uses the EHLO 
 command to list all possible commands that can be executed on the 
