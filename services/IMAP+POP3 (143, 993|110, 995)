@@ -97,7 +97,7 @@ OpenSSL - TLS Encrypted CONNECTION POP3:
 OpenSSL - TLS Encrypted CONNECTION IMAP:
 []$ openssl s_client -connect <host>:imaps
 
-===IMAP CURL EMAIL READING===
+===IMAP EMAIL READING===
 1) go through inboxes/directories 1-by-1 until you find one w/
 mail
 2) input an int. for the message ID (1 for the 1st, 2 for the 2nd, 
