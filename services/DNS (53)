@@ -360,6 +360,9 @@ main
 BASH BRUTE FORCE EX.
 []$ for sub in $(cat /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt);do dig $sub.inlanefreight.htb @10.129.14.128 | grep -v ';\|SOA' | sed -r '/^\s*$/d' | grep $sub | tee -a subdomains.txt;done
 
+DNSENUM W/ BRUTE FORCE EX.
+dnsenum --dnsserver <server ip> --enum -p 0 -s 0 -o subdomains.txt -f <wordlist> <domain/subdomain>
+
 ===ENUMERATION TOOLS===
 
 DNSenum
