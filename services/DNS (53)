@@ -357,7 +357,8 @@ An option would be to execute a for-loop in Bash that lists these
 entries and sends the corresponding query to the desired DNS server.
 
 NOTE: you can also do this for subdomains, not just the parent do-
-main
+main. doing it on ones that don't allow zone transfers is a good
+1st step.
 
 BASH BRUTE FORCE EX.
 []$ for sub in $(cat /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt);do dig $sub.inlanefreight.htb @10.129.14.128 | grep -v ';\|SOA' | sed -r '/^\s*$/d' | grep $sub | tee -a subdomains.txt;done
