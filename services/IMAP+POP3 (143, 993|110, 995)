@@ -80,11 +80,11 @@ for encryption
 
 NMAP: sudo nmap <ip> -sV -p110,143,993,995 -sC
 
-unencrypted? cURL IMAP LOGIN: 
+unencrypted? cURL IMAP CONNECTION: 
 []$ curl -k 'imaps://<host>' --user <username>:<password>
 (use the verbose (-v) option to see how the connection is made)
 
-unencrypted POP3 LOGIN:
+unencrypted POP3 CONNECTION:
 []$ curl pop3://<host>/ -u "user@example.com:password"
 
 OpenSSL - TLS Encrypted CONNECTION POP3:
