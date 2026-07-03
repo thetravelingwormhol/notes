@@ -228,6 +228,11 @@ LOGING IN WITH TELNET
 1) []$ telnet <ip> <port>
 2) EHLO <ip or hostname>
 
+FINDING USERNAMES ON THE SYSTEM
+1) find out if the service gives false positives (VRFY <some random bullshit>)
+2) find a username wordlist
+3) use the VRF
+
 NMAP
 The default Nmap scripts include smtp-commands, which uses the EHLO 
 command to list all possible commands that can be executed on the 
