@@ -29,7 +29,8 @@ structured database used in SNMP
 Takes the form of a text file in a tree hierarchy 
 of devices. Each one has a unique address, name, type, and a
 description of variables and Object Identifiers (OIDs) a device 
-can share or alter.
+can share or alter. Used as a sort of decoder for raw OIDs that
+devices send to the SNMP manager.
 The MIBs do not contain data, but they explain where to find which
 information and what it looks like.
 *OID: represents a node in a hierarchical namespace. its a sequence
@@ -38,6 +39,13 @@ the OID tree contain nothing except references to lower nodes
 The OIDs consist of integers and are usually concatenated by dot 
 notation.
 (you can look up many MIBs for the associated 
+
+|  MIB       |                     
+|  Database  |                              |    NMS         |
+|     ^      |    SNMP            SNMP      |     ^          |
+|     V      |  responses       commands    |     V          |  
+|  SNMP Agent|  --------> Net. <---------   |   SNMP Manager |   
+|  software  |                              |   software     |
 
 Port 161: Used by the SNMP agent to receive queries from the 
 manager.
@@ -132,8 +140,6 @@ ADITIONAL SETTINGS
 (Once we know the community string and the SNMP service that 
 does not require authentication (versions 1, 2c), we can query 
 internal system information like in the previous example.)
-
-===snmpbulkwalk===
 
 
 ===identifying community strings===
