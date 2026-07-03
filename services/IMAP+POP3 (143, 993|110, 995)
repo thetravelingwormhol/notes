@@ -97,14 +97,10 @@ OpenSSL - TLS Encrypted CONNECTION POP3:
 OpenSSL - TLS Encrypted CONNECTION IMAP:
 []$ openssl s_client -connect <host>:imaps
 
-===IMAP CURL EMAIL READING (has yet to work)===
-
-IMAP List all message UIDs in the inbox:
-curl --url "imaps://imap.example.com/INBOX" --user "user@example.com:password" -X "SEARCH ALL"
-
-Fetch and read a specific message (e.g., UID 1):
-curl --url "imaps://imap.example.com/INBOX;UID=1" --user "user@example.com:password"
-
-
+===IMAP CURL EMAIL READING===
+1) go through inboxes/directories 1-by-1 until you find one w/
+mail
+2) input an int. for the message ID (1 for the 1st, 2 for the 2nd, 
+ect.)
 
 
