@@ -29,8 +29,7 @@ structured database used in SNMP
 Takes the form of a text file in a tree hierarchy 
 of devices. Each one has a unique address, name, type, and a
 description of variables and Object Identifiers (OIDs) a device 
-can share or alter. Used as a sort of decoder for raw OIDs that
-devices send to the SNMP manager.
+can share or alter.
 The MIBs do not contain data, but they explain where to find which
 information and what it looks like.
 *OID: represents a node in a hierarchical namespace. its a sequence
@@ -46,6 +45,13 @@ notation.
 |     V      |  responses       commands    |     V          |  
 |  SNMP Agent|  --------> Net. <---------   |   SNMP Manager |   
 |  software  |                              |   software     |
+
+===common MIB types===
+MIB-II: Defines the core network management data for TCP/IP-based
+internets (e.g., interface stats, IP forwarding, and TCP connection 
+stats). Host Resources 
+MIB: Stores information specific to host computers, such as storage
+capacity, running software, and hardware configurations.
 
 Port 161: Used by the SNMP agent to receive queries from the 
 manager.
