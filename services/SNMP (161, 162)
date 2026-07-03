@@ -97,11 +97,24 @@ Since these community strings can be bound to any source,
 identifying the existing community strings can take quite some time.
 
 ===SNMPwalk===
+Used to recursively query SNMP enabled devices for a hierarchy of 
+info. beginning from a specified OID to retrieve structured data 
+such as system details, net. interface stats., running services
+and other management information. 
+
+SYNTAX: 
+-v: SNMP version (1, 2c or 3)
+-c: Community string (e.g., public or private)
+<target IP>: IP address of the SNMP-enabled device
+
+USING IT ON A DEVICE W/ A DEFUALT STRING (spam this one?):
 []$ snmpwalk -v2c -c public <ip>
 
 (Once we know the community string and the SNMP service that 
 does not require authentication (versions 1, 2c), we can query 
 internal system information like in the previous example.)
+
+===snmpbulkwalk===
 
 ===identifying community strings===
 You can identify community strings w/ a wordlist and onesixtyone:
