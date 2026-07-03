@@ -84,10 +84,10 @@ cURL LOGIN:
 []$ curl -k 'imaps://<ip>' --user <username>:<password>
 (use the verbose (-v) option to see how the connection is made)
 
-OpenSSL - TLS Encrypted Interaction POP3:
+OpenSSL - TLS Encrypted CONNECTION POP3:
 []$ openssl s_client -connect <ip>:pop3s
 
-OpenSSL - TLS Encrypted Interaction IMAP:
+OpenSSL - TLS Encrypted CONNECTION IMAP:
 []$ openssl s_client -connect <ip>:imaps
 
 
