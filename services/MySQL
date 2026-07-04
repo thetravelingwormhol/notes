@@ -1,0 +1,27 @@
+---------------------------------------------------------------------
+                          | MySQL |
+*open-source SQL relational database managementsystem developed and
+supported by Oracle
+*data storage is done to take up as little space as possible
+*database is controlled using the SQL database language
+*works according to the client-server principle and consists of a
+MySQL server and one or more MySQL clients.
+*The MySQL server is the actual database management sys., preforming
+storage and distribution
+*data is stored in tables w/ different columns, rows, and data types
+* databases are often exported or backed up as a single .sql file
+
+MySQL is ideally suited for applications such as dynamic websites,
+where efficient syntax and high response speed are essential. It is
+often combined with a Linux OS, PHP, and an Apache web server and 
+is also known in this combination as LAMP (Linux, Apache, MySQL, 
+PHP), or when using Nginx, as LEMP
+
+                     | MySQL Clients |
+Can retrieve and edit the data using structured queries to the 
+database engine. Inserting, deleting, modifying, and retrieving data
+is done w/ the SQL language. MySQL is suitable for managing many 
+different databases to which clients can send multiple queries 
+simultaneously via an internal network or the internet.
+
+
