@@ -46,4 +46,37 @@ can provoke. Often, these error descriptions contain important info.
 []$ sudo apt install mysql-server -y
 []$ cat /etc/mysql/mysql.conf.d/mysqld.cnf | grep -v "#" | sed -r '/^\s*$/d'
 
+===dangerous settings===
+user |	Sets which user the MySQL service will run as.
+password |	Sets the password for the MySQL user.
+admin_address |	The IP address on which to listen for TCP/IP connections on the administrative network interface.
+debug |	This variable indicates the current debugging settings
+sql_warnings | This variable controls whether single-row INSERT statements produce an information string if warnings occur.
+secure_file_priv | This variable is used to limit the effect of data import and export operations.
+                          
+The settings user, password, and admin_address are security-relevant  
+since the entries are made in plain text, meaning file reading vulns.
+and shells can make them 
 
+The debug and sql_warnings settings provide verbose information 
+output in case of errors This information often contains sensitive 
+content, which could be detected by trial and error to 
+identify further attack possibilities.
+
+                        | Footprinting |
+Sometimes SQL databases are exposed to the open net.
+
+===NMAP===
+[]$ sudo nmap 10.129.14.128 -sV -sC -p3306 --script mysql*
+be careful with the results and manually confirm the information 
+obtained because some of the information might turn out to be a 
+false-positive
+
+===Interaction with the MySQL Server===
+
+NO PASSWORD: []$ mysql -u <username> -h <host>
+
+W/ PASSWORD: []$ mysql -u <username> -p<password> -h <host>
+
+W/ DATABASE: []$ mysql -u USERNAME -pPASSWORD -h HOSTNAMEORIP DATABASENAME 
+(add -p at the end to skip password)
