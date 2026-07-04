@@ -84,6 +84,9 @@ W/ PASSWORD: []$ mysql -u <username> -p<password> -h <host>
 W/ DATABASE: []$ mysql -u USERNAME -pPASSWORD -h HOSTNAMEORIP DATABASENAME 
 (add -p at the end to skip password)
 
+BYPASS SSL OPTION: --skip-ssl
+BYPASS SSL OPTION (modern mysql clients): --ssl-mode=DISABLED
+
 ===databases===
 The most important databases for the MySQL server are the system 
 schema (sys) and information schema (information_schema). The 
