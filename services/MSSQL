@@ -1,1 +1,18 @@
+                         | MSSQL |
+Microsoft SQL (MSSQL) is Microsoft's SQL-based relational database 
+management system. Its closed-source and popular  when building apps. that
+run on Microsoft's .NET framework. Most commonly used on Windows.
 
+===MSSQL Clients===
+SQL Server Management Studio (SSMS) comes as a feature that
+can be installed with the MSSQL install package or can be
+downloaded & installed separately. It can be installed
+and used on any system an admin or developer is planning to
+manage the database from. It doesn't only exist on the 
+server hosting the database.  This means we could come 
+across a vulnerable system with SSMS with saved credentials
+that allow us to connect to the database:
+
+OTHER CLIENTS THAT CAN ACCESSS MSSQL:
+mssql-cli,	SQL Server PowerShell,	HeidiSQL,	SQLPro,	
+Impacket's mssqlclient.py
