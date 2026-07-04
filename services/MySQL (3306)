@@ -17,6 +17,9 @@ often combined with a Linux OS, PHP, and an Apache web server and
 is also known in this combination as LAMP (Linux, Apache, MySQL, 
 PHP), or when using Nginx, as LEMP
 
+SECURITY SECTION OF REFERENCE MANUAL:
+https://dev.mysql.com/doc/refman/8.0/en/general-security-issues.html
+
 ===MySQL Clients===
 Can retrieve and edit the data using structured queries to the 
 database engine. Inserting, deleting, modifying, and retrieving data
@@ -80,3 +83,25 @@ W/ PASSWORD: []$ mysql -u <username> -p<password> -h <host>
 
 W/ DATABASE: []$ mysql -u USERNAME -pPASSWORD -h HOSTNAMEORIP DATABASENAME 
 (add -p at the end to skip password)
+
+===databases===
+The most important databases for the MySQL server are the system 
+schema (sys) and information schema (information_schema). The 
+system schema contains tables, information, and metadata necessary 
+for management. More about this database can be found in the 
+reference manual of MySQL: https://dev.mysql.com/doc/refman/8.0/en/system-schema.html#:~:text=The%20mysql%20schema%20is%20the,used%20for%20other%20operational%20purposes
+The information schema is also a database that contains metadata. 
+However, this metadata is mainly retrieved from the system 
+schema database. The reason for the existence of these two is the
+ANSI/ISO standard that has been established. System schema is a 
+Microsoft system catalog for SQL servers and contains much more
+information than the information schema.
+
+                          | COMMANDS |
+mysql -u <user> -p<password> -h <IP address> | Connect to the MySQL server. There should not be a space between the '-p' flag, and the password.
+show databases;	| Show all databases.
+use <database>;	| Select one of the existing databases.
+show tables;	| Show all available tables in the selected database.
+show columns from <table>;	| Show all columns in the selected table.
+select * from <table>;	| Show everything in the desired table.
+select * from <table> where <column> = "<string>"; |	Search for needed string in the desired table.
