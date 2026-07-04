@@ -17,11 +17,33 @@ often combined with a Linux OS, PHP, and an Apache web server and
 is also known in this combination as LAMP (Linux, Apache, MySQL, 
 PHP), or when using Nginx, as LEMP
 
-                     | MySQL Clients |
+===MySQL Clients===
 Can retrieve and edit the data using structured queries to the 
 database engine. Inserting, deleting, modifying, and retrieving data
 is done w/ the SQL language. MySQL is suitable for managing many 
 different databases to which clients can send multiple queries 
 simultaneously via an internal network or the internet.
+
+===MySQL Databases===
+MySQL works best with w/ apps like dynamic websites, used in the classic
+LAMP and LEMP stacks. Can store:
+Headers,	Texts	Meta, tags	Forms,
+Customers,	Usernames,	Administrators,	Moderators,
+Email addresses,	User information,	Permissions,	Passwords,
+External/Internal links	Links to Files,	Specific contents	Values.
+(passwords are usualy 1-way encrypted)
+*Maria DB: a fork of the original mySQL code made after the chief MySQL
+dev left the company
+
+===MySQL Commands===
+A MySQL database translates the commands internally into executable 
+code and performs the requested actions. The web app. informs the user
+if an error occurs during processing, which various SQL injections 
+can provoke. Often, these error descriptions contain important info.
+
+                        | Configuration |
+===defualt config===
+[]$ sudo apt install mysql-server -y
+[]$ cat /etc/mysql/mysql.conf.d/mysqld.cnf | grep -v "#" | sed -r '/^\s*$/d'
 
 
