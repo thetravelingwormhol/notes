@@ -1,1 +1,49 @@
+                         | IPMI |
+*full name is Intelligent Platform Management Interface (IPMI)
+* first published by Intel in 1998 and is now supported by over 200 
+system vendors including Cisco, Dell, HP, Supermicro, and Intel 
+*a set of standardized specifications for hardware-based host 
+management systems used for system management and monitoring
+*acts as an autonomous subsystem and works independently of the 
+host's BIOS, CPU, firmware, and underlying operating system.
+*lets sysadmins manage and monitor systems even if they are off 
+or unresponsive. It operates using a direct net. connection to the 
+system's hardware.
+*does not require access to the operating system via a login shell.
+*can also be used for remote upgrades to systems
+
+===typically used in three ways:===
+*Before the OS has booted to modify BIOS settings
+*When the host is fully powered down
+*Access to a host after a system failure
+===additional uses===
+*to monitor a range of different things such as system temp., 
+voltage, fan status, and power supplies
+*querying inventory information
+*reviewing hardware logs
+*alerting using SNMP
+
+===serial over LAN===
+*Serial over LAN (SoL) is a technology that redirects the input 
+and output of a system's physical serial port over an IP network.
+It is primarily used in data centers and enterprise environments 
+for "headless" remote server management, allowing administrators
+to access BIOS, pre-OS menus, and operating system consoles via 
+standard network protocols.
+*Systems using IPMI version 2.0 can be administered via serial
+over LAN, giving sysadmins the ability to view serial console 
+output in band.
+
+===required components:===
+*Baseboard Management Controller (BMC) - A micro-controller and 
+essential component of an IPMI
+*Intelligent Chassis Management Bus (ICMB) - An interface that 
+permits communication from one chassis to another
+*Intelligent Platform Management Bus (IPMB) - extends the BMC
+*IPMI Memory - stores things such as the system event log,
+repository store data, and more
+*Communications Interfaces - local system interfaces, serial and 
+LAN interfaces, ICMB and PCI Management Bus
+
+
 
