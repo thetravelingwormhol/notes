@@ -1,1 +1,85 @@
+                     | Oracle TNS |
+*communication protocol that facilitates communication between 
+Oracle databases and applications over networks
+*initialy part Oracle Net Services software suit
+*supports various networking protocols between Oracle databases 
+and client applications, such as IPX/SPX and TCP/IP protocol stack
+*has a built in encryption mechanism
+*preferred solution for managing large, complex databases in the
+healthcare, finance, and retail industries.
+*has been updated to support newer technologies, including IPv6 and
+SSL/TLS encryption which makes it more suitable for Name resolution,
+Connection management,	Load balancing, and	Security
+*offers comprehensive performance monitoring and analysis tools, 
+error reporting and logging capabilities, workload management, 
+and fault tolerance
+*often used with other Oracle services like Oracle DBSNMP, 
+Oracle Databases, Oracle Application Server, Oracle Enterprise 
+Manager, Oracle Fusion Middleware, web servers, and many more
+
+                      | Default Config |
+config. files forare called tnsnames.ora and listener.ora and are
+typically located in the $ORACLE_HOME/network/admin dir. The plain 
+text file contains configuration info for Oracle database instances
+and other net. services that use the TNS protocol.
+
+It varies depending on the version and edition However, some common 
+settings are usually configured by default:
+*the listener listens for incoming connections on the TCP/1521 port
+(this can be changed during install or in the config file)
+*TNS listener is configured to support various network 
+protocols, including TCP/IP, UDP, IPX/SPX, and AppleTalk.
+*The listener can also support multiple network interfaces and 
+listen on specific IP addresses or all available network interfaces
+*Oracle TNS can be remotely managed by default in Oracle 8i/9i 
+but not in Oracle 10g/11g.
+*default configuration of the TNS listener includes some basic secur-
+ity features. For example, the listener will only accept connections
+from authorized hosts and perform basic authentication using a
+combination of hostnames, IP addresses, and usernames and passwords. 
+
+===some config. changes by version===
+*Oracle 9 has a default password, CHANGE_ON_INSTALL, whereas Oracle
+10 has no default password set
+*The Oracle DBSNMP service also uses a default password, dbsnmp that
+we should remember when we come across this one!!!!
+*many organizations still use the finger service together with Oracle,
+which can make ORACLE vulnerable when we have the required knowledge
+of a home dir.
+
+                           | FILES |
+
+===Tnsnames.ora===
+Each database or service has a unique entry in the tnsnames.ora file,
+containing the necessary info for clients to connect to the service.
+The entry consists of a name for the service, the net. location of 
+the service, and the database or service name that clients should 
+use when connecting to the service.
+
+Its a plain-text configuration file used by Oracle client apps. to 
+map user-friendly connection aliases (Net Service Names) to the
+actual physical network addresses and protocol details of an Oracle
+database.
+
+SIMPLE EXAMPLE tnsnames.ora FILE
+-----------------------------------------------------  
+ORCL =
+  (DESCRIPTION =
+    (ADDRESS_LIST =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = 10.129.11.102)(PORT = 1521))
+    )
+    (CONNECT_DATA =
+      (SERVER = DEDICATED)
+      (SERVICE_NAME = orcl)
+    )
+  )
+-------------------------------------------------------
+Here we can see a service called ORCL, which is listening on port
+TCP/1521 on the IP address 10.129.11.102. Clients should use the
+service name orcl when connecting to the service. 
+(the tnsnames.ora file can contain many such entries for different
+databases and services, along w/ many other kinds of settings)
+
+===listener.ora ===
+ a server-side configuration file that defines the listener process's properties and parameters, which is responsible for receiving incoming client requests and forwarding them to the appropriate Oracle database instance.
 
