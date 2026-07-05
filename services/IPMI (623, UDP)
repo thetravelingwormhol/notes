@@ -74,7 +74,7 @@ UDP, which, again, is for the IPMI network protocol.
 []$ sudo nmap -sU --script ipmi-version -p 623 <host>
 
 
-===METASPLOIT===
+===METASPLOIT VERSION SCAN===
 We can also use the Metasploit scanner module IPMI Info Discovery
 (auxiliary/scanner/ipmi/ipmi_version).
 
