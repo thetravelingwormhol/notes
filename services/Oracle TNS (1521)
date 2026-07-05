@@ -147,3 +147,13 @@ the services it should listen to and the behavior of the listener.
 excluded from execution.
 *once made, it can be loaded into the database instance
 
+
+
+                      | FOOTPRINTING |
+===setup===
+Before we can enumerate the TNS listener and interact with it, we
+need to download a few packages and tools
+
+*Setting up - ODAT*
+[]$ 
+
