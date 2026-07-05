@@ -81,5 +81,46 @@ service name orcl when connecting to the service.
 databases and services, along w/ many other kinds of settings)
 
 ===listener.ora ===
- a server-side configuration file that defines the listener process's properties and parameters, which is responsible for receiving incoming client requests and forwarding them to the appropriate Oracle database instance.
+Aserver-side configuration file that defines the listener process's 
+properties and parameters, which is responsible for receiving 
+incoming client requests and forwarding them to the appropriate 
+Oracle database instance.
+-----------------------------------------------------------------
+SID_LIST_LISTENER =
+  (SID_LIST =
+    (SID_DESC =
+      (SID_NAME = PDB1)
+      (ORACLE_HOME = C:\oracle\product\19.0.0\dbhome_1)
+      (GLOBAL_DBNAME = PDB1)
+      (SID_DIRECTORY_LIST =
+        (SID_DIRECTORY =
+          (DIRECTORY_TYPE = TNS_ADMIN)
+          (DIRECTORY = C:\oracle\product\19.0.0\dbhome_1\network\admin)
+        )
+      )
+    )
+  )
+
+LISTENER =
+  (DESCRIPTION_LIST =
+    (DESCRIPTION =
+      (ADDRESS = (PROTOCOL = TCP)(HOST = orcl.inlanefreight.htb)(PORT = 1521))
+      (ADDRESS = (PROTOCOL = IPC)(KEY = EXTPROC1521))
+    )
+  )
+
+ADR_BASE_LISTENER = C:\oracle
+--------------------------------------------------------------------
+
+In short, the client-side Oracle Net Services software uses the 
+tnsnames.ora file to resolve service names to network addresses, 
+while the listener process uses the listener.ora file to determine 
+the services it should listen to and the behavior of the listener.
+
+===PL/SQL Exclusion List===
+*a protective measure for Oracle databases
+*a user-made text file placed in the $ORACLE_HOME/sqldeveloper dir.
+*contains the names of PL/SQL packages or types that should be
+excluded from execution.
+*once made, it can be loaded into the database instance
 
