@@ -125,7 +125,8 @@ msf6 auxiliary(scanner/ipmi/ipmi_dumphashes) > show options
 msf6 auxiliary(scanner/ipmi/ipmi_dumphashes) > run
 
 NOTE!!!: Experimenting with different word lists for this module's
-PASS_FILE and USER_FILE can be very useful
+PASS_FILE and USER_FILE can be very useful, seclists for instance
+has some pretty good username and password wordlists 
 
 EXAMPLE:
 ------------------------------------------------------------
