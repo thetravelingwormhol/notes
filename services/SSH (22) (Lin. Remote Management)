@@ -1,1 +1,4 @@
-
+                         | SSH |
+*enables two computers to establish an encrypted and direct connection
+, usualy over TCP port 22
+*can be configured to only allow connections from specific clients
