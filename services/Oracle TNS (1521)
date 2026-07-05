@@ -155,7 +155,7 @@ Before we can enumerate the TNS listener and interact with it, we
 need to download a few packages and tools
 
 *Setting up - ODAT*
-[]$ sudo apt install odat
+[]$ sudo apt update && sudo apt install odat
 OR
 []$ sudo apt-get update
 sudo apt-get install -y build-essential python3-dev libaio1
