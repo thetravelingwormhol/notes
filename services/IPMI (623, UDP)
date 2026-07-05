@@ -87,13 +87,15 @@ msf6 auxiliary(scanner/ipmi/ipmi_version) > show options
 We often find BMCs where the admins have not changed the default 
 password. Here are some unique default passwords:
 
-Product	           Username	        Password
+Product	           Username(s)	    Password(s)
 ----------------------------------------------------------------
 Dell iDRAC       	 root	            calvin
 HP iLO	           Administrator	  randomized 8-character string
                                     consisting of #s and uppercase
                                     letters
 Supermicro IPMI	   ADMIN	          ADMIN
+Lenovo             USERID|ADMIN     PASSW0RD|ADMIN
+Netgate/PfSense    root             root 
 
 It is also essential to try out known default pass.s for ANY 
 services that we find, as these are often left unchanged. 
