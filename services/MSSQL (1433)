@@ -83,13 +83,10 @@ info (scanner/mssql/mssql_ping)
 ===using mssqlclient===
 -- 1. View all databases on the instance
 SELECT name FROM sys.databases;
-GO
 
 -- 2. Switch context to a different database
 USE AdventureWorks;
-GO
 
 -- 3. Show all tables in the active database
 SELECT table_name FROM information_schema.tables;
-GO
 
