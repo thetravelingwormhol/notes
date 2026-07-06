@@ -85,8 +85,18 @@ DebianBanner yes | Displays a specific banner when logging in.
 Allowing password authentication allows us to brute-force a
 known username for possible passwords. 
 
-                
+                     | Footprinting |         
+===SSH-Audit===
+One of the tools we can use to fingerprint the SSH server is 
+ssh-audit (https://github.com/jtesta/ssh-audit)
+It checks the client-side and server-side configuration and shows
+some general information and which encryption algorithms are 
+still used by the client and server. 
 
+INSTALL:
+[]$ git clone https://github.com/jtesta/ssh-audit.git && cd ssh-audit
+USE:
+[/htb]$ ./ssh-audit.py 10.129.14.132
 
 
 
