@@ -44,8 +44,23 @@ security services such as Endpoint Detection and Response
 (EDR), and can lock us out as penetration testers on hardened
 networks.
 
-===RDP Security Check===
+===RDP Security Check Setup===
 []$ sudo cpan
+THEN
+cpan[1]> install Encoding::BER
+
+===RDP Security Check Use+Install===
+[]$ git clone https://github.com/CiscoCXSecurity/rdp-sec-check.git && cd rdp-sec-check
+[]$ ./rdp-sec-check.pl <ip>
+
+===login methods===
+Authentication and connection to such RDP servers can be made 
+in several ways. For example, we can connect to RDP servers
+on Linux using xfreerdp, rdesktop, or Remmina and interact with 
+the GUI of the server accordingly.
+ 
+===login with xfreerdp===
+[]$ xfreerdp /u:<user> /p:"<pass>" /v:<ip>
 
 
 
