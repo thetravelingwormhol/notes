@@ -98,6 +98,21 @@ INSTALL:
 USE:
 [/htb]$ ./ssh-audit.py 10.129.14.132
 
+===Connection===
+VERBOSE MODE CONNECTION (for more info)
+[]$ ssh -v <user>@<ip>
 
+CHANGE AUTHENTICATION METHOD
+[]$ ssh -v <user>@<ip> -o PreferredAuthentications=<mode>
+(you can specify the "password" mode for brute force attacks)
 
+===Banners===
+By default, the banners start with the version of the protocol that
+can be applied and then the version of the server itself. For 
+example, with SSH-1.99-OpenSSH_3.9p1, we know that we can use both
+protocol versions SSH-1 and SSH-2, and we are dealing with OpenSSH
+server version 3.9p1. On the other hand, for a banner with 
+SSH-2.0-OpenSSH_8.2p1, we are dealing with an OpenSSH version 8.2p1
+which only accepts the SSH-2 protocol version.
 
+                        
