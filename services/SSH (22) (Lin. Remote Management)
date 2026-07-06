@@ -102,6 +102,10 @@ USE:
 VERBOSE MODE CONNECTION (for more info)
 []$ ssh -v <user>@<ip>
 
+CHECK ALLOWED CONNECTION METHODS
+[]$ ssh -v -o PreferredAuthentications=none <user>@<ip>
+(will print out: "Authentications that can continue:")
+
 CHANGE AUTHENTICATION METHOD
 []$ ssh -v <user>@<ip> -o PreferredAuthentications=<mode>
 (you can specify the "password" mode for brute force attacks)
