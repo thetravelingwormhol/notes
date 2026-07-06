@@ -1,4 +1,75 @@
                          | SSH |
-*enables two computers to establish an encrypted and direct connection
-, usualy over TCP port 22
+*enables two computers to establish an encrypted and direct 
+connection, usualy over TCP port 22
 *can be configured to only allow connections from specific clients
+*runs on all common operating systems. Since it is originally a 
+Unix application
+*implemented natively on all Linux distributions and MacOS, can run 
+on Windows with the right program(s)
+*The well-known OpenBSD SSH (OpenSSH) server on Linux distributions 
+is an open-source fork of the original and commercial SSH server,
+meaning there are 2 versions:
+SSH-2: more advanced protocol than SSH version 1 in encryption, 
+speed, stability, and security. For example, SSH-1 is vulnerable 
+to MITM attacks, whereas SSH-2 is not.
+
+===authentication methods===
+*Password authentication
+*Public-key authentication
+*Host-based authentication
+*Keyboard authentication
+*Challenge-response authentication
+*GSSAPI authentication
+(learn more here: https://www.golinuxcloud.com/openssh-authentication-methods-sshd-config/)
+(also, anti brute-force measures: https://www.golinuxcloud.com/prevent-brute-force-ssh-attacks-centos-linux/)
+
+===Public Key Authentication===
+1st, the server sends its public host key to the client, which the 
+client uses to verify the server's identity.
+(Only when contact is first established there is a risk of a third
+party interposing itself between the two participants and thus 
+intercepting the connection.) then either the user has to enter
+a password to prove they have authorization. or use a:
+*private key*
+The private key is created individually for the user's own 
+computer and secured with a passphrase that should be longer
+than a typical password. The private key is stored exclusively 
+on our own computer and always remains secret. If we want to 
+establish an SSH connection, we first enter the passphrase and 
+thus open access to the private key. 
+Public keys are also stored on the server. The server creates a 
+cryptographic problem with the client's public key and sends it to
+the client. The client, in turn, decrypts the problem with its own
+private key, sends back the solution, and thus informs the server 
+that it may establish a legitimate connection
+
+Since private key authentication can be done automaticaly an arbit-
+rary # of times after the passphrase has been entered,  users only 
+need to enter the passphrase once during a session to connect 
+to any number of servers.
+
+                  | Default Configuration |
+The sshd_config file (https://www.ssh.com/academy/ssh/sshd_config),
+responsible for the OpenSSH server, has only a few of the settings
+configured by default. However, the default configuration includes
+X11 forwarding, which contained a command injection vulnerability 
+in version 7.2p1 of OpenSSH in 2016.
+
+[]$ cat /etc/ssh/sshd_config  | grep -v "#" | sed -r '/^\s*$/d'
+
+
+Include /etc/ssh/sshd_config.d/*.conf
+ChallengeResponseAuthentication no
+UsePAM yes
+X11Forwarding yes
+PrintMotd no
+AcceptEnv LANG LC_*
+Subsystem       sftp    /usr/lib/openssh/sftp-server
+--------------------------------------------------------------------
+
+
+
+
+
+
+
