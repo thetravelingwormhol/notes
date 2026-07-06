@@ -88,10 +88,11 @@ practical if solutions like fail2ban didn't already do that)
 ls_recurse_enable=YES	Allows the use of recurse listings. 
 
                             |===FTP server use===|
-ANONYMOUS LOGIN: []$ ftp <ip>
+ANONYMOUS LOGIN: []$ ftp <ip> <port (usualy 21, check nmap tho)>
 GET SERVER SETTINGS OVERVIEW: ftp> status
 SHOW MORE DETAILED OUTPUT: ftp> debug AND ftp> trace
 LIST FILES RECURSIVLY: ftp> ls -R
+LIST ALL FILES RECURSIVLY: ftp> ls -Ra
 UPLOAD FILE: ftp> put <file>
 DOWNLOAD FILE: ftp> get <dir name>\ <file>
 DOWNLOAD ALL FILES: wget -m --no-passive ftp://anonymous:anonymous@<ip>
