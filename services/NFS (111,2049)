@@ -124,6 +124,10 @@ the SSH user.
 []$ cd ..
 []$ sudo umount ./target-NFS
 
+NOTE: if it says the device is busy, use:
+sudo fuser -ck <dir>
+wait a bit then close and open terminal, that might work or
+might be dangerous idk
 
 
 
