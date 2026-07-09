@@ -60,8 +60,11 @@ be accessed.
 1 UNSELECT INBOX | Exits the selected mailbox.
 1 FETCH <ID> all | Retrieves data associated with a message in the 
 mailbox.
+1 FETCH <ID> BODY[HEADER.FIELDS (FROM SUBJECT)] | fetch message header
+1 FETCH <ID> BODY[TEXT] | fetch message body
 1 CLOSE	| Removes all messages with the Deleted flag set.
 1 LOGOUT | Closes the connection with the IMAP server.
+
 
                      | POP3 Commands |
 USER username |	Identifies the user.
