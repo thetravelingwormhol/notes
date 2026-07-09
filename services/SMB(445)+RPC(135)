@@ -154,6 +154,8 @@ back. Works like a normal function in programing.
 START A NULL SESSION: rpcclient -U "" <ip>
 (then hit enter as the password)
 
+LOGIN AS USER:  rpcclient -U "<user>" <ip>
+
 HANDY RPCCLIENT REQUESTS
 srvinfo	| Server information.
 enumdomains	| Enumerate all domains that are deployed in the network.
