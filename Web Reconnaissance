@@ -36,3 +36,29 @@ and potential social engineering marks)
 *Code Repositories (Analysing publicly accessible code repo.s like GitHub 
 for exposed creds or vuln.)
 
+                           | WHOIS |
+Widely used query and response protocol designed to access databases
+that store information about registered internet resources. Primarily 
+associated with domain names, WHOIS can also provide details about IP
+address blocks and autonomous system.
+
+BASIC USE: []$ whois <domain>
+
+RECORD CONTENTS
+*Domain Name: The domain name itself (e.g., example.com)
+*Registrar: The company where the domain was registered (e.g., GoDaddy, 
+Namecheap)
+*Registrant Contact: The person or organization that registered the domain.
+*Administrative Contact: The person responsible for managing the domain.
+*Technical Contact: The person handling technical issues related to the domain.
+*Creation and Expiration Dates: When the domain was registered and when it's 
+set to expire.
+*Name Servers: Servers that translate the domain name into an IP address.
+
+USES:
+*Identifying Key Personnel
+*Discovering Network Infrastructure (like name servers and IP addresses)
+*Historical Data Analysis (like through https://whoisfreaks.com/)
+
+
+
