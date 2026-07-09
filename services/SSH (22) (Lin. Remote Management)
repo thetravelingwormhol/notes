@@ -110,6 +110,9 @@ CHANGE AUTHENTICATION METHOD
 []$ ssh -v <user>@<ip> -o PreferredAuthentications=<mode>
 (you can specify the "password" mode for brute force attacks)
 
+CONNECT WITH PRIVATE KEY
+[]$ ssh -i <key> -o PreferredAuthentications=publickey <user>@<ip>
+
 ===Banners===
 By default, the banners start with the version of the protocol that
 can be applied and then the version of the server itself. For 
