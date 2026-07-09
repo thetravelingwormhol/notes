@@ -176,6 +176,8 @@ samrdump.py https://github.com/fortra/impacket/blob/master/examples/samrdump.py)
 ===SMBmap===
 BASIC NULL SESSION USAGE: smbmap -H <ip>
 
+WITH CRED.S: smbmap -H <target_ip> -u <username> -p <password>
+
 ===CrackMapExec===
 BASIC NULL SESSION USE:
 crackmapexec smb 10.129.14.128 --shares -u '' -p ''
