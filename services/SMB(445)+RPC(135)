@@ -137,6 +137,7 @@ LOG INTO SHARE ANONYMOUSLY: []$ smbclient //10.129.14.128/notes
 (press enter for the password here)
 GETTING HELP: smb: \> help
 LIST FILES: smb: \> ls
+ENTER DIR W/ SPACES IN NAME: smb: \> cd "<dir>"
 DOWNLOAD FILES: smb: \> get <file>
 EXECUTING LOCAL SYSTEM COMMANDS (so you don't need a separate window): 
 smb: \> !<command> 
