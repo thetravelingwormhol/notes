@@ -60,7 +60,7 @@ on Linux using xfreerdp, rdesktop, or Remmina and interact with
 the GUI of the server accordingly.
  
 ===login with xfreerdp===
-[]$ xfreerdp /u:<user> /p:"<pass>" /v:<ip>
+[]$ xfreerdp /u:<user> /p:'<pass>' /v:<ip>
 
 
 
