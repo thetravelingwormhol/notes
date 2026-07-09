@@ -157,6 +157,7 @@ You can identify community strings w/ a wordlist and onesixtyone:
 
 []$ sudo apt install onesixtyone
 []$ onesixtyone -c /opt/useful/seclists/Discovery/SNMP/snmp.txt <ip>
+(the correct string will apear in brackets: [like this])
 
 Often, when certain community strings are bound to specific IP 
 addresses, they are named with the hostname of the host, and 
