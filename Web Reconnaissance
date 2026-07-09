@@ -24,4 +24,15 @@ Lowish risk
 (Burp Suite Spider, OWASP ZAP Spider, Scrapy (customisable)) Low to Medium risk
 can be detected if the spider dosn't try to mimic regular traffic.
 
----PASSIVE--- (very low risk)
+---PASSIVE--- (very low risk techniques)
+*Search Engine Queries (to find websites, social media profiles, and news)
+*WHOIS Lookups (to find the registrant's name, contact info, and name servers)
+(whois command-line tool, online WHOIS lookup services)
+*DNS (to identify subdomains, mail servers, and other infrastructure)
+(dig, nslookup, host, dnsenum, fierce, dnsrecon)
+*Web Archive Analysis (for changes, vuln.s, or hidden info) (Wayback Machine)
+*Employee Social Media Analysis (to learn about roles, responsibilities, 
+and potential social engineering marks)
+*Code Repositories (Analysing publicly accessible code repo.s like GitHub 
+for exposed creds or vuln.)
+
