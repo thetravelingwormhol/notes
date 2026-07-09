@@ -135,6 +135,10 @@ SYNTAX:
 USING IT ON A DEVICE W/ A DEFUALT STRING (spam this one?):
 []$ snmpwalk -v2c -c public <ip>
 
+USING IT ON A DEVICE W/ A KNOWN STRING (THIS CAN WORK ON WHAT LOOKS LIKE V3 
+SERVICES SINCE NMAP IS INACURATE!!!):
+[]$ snmpwalk -v2c -c <string> <ip>
+
 EXAMPLE WITH V1.9
 []$ snmpwalk -v1.9 -public 192.168.2.4
 
