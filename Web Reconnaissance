@@ -1,1 +1,27 @@
+                          | OVERVIEW |
+*Goals*: 
+>>Identifying Assets (web pages, subdomains, IP addresses, and used tech.)
+(provides a comprehensive overview of the target's online presence.)
+>>Finding Hidden Info (backup files, config. files, or internal documentation)
+>>Analysing the Attack Surface (to identify potential vulnerabilities and 
+weaknesses. This involves assessing the technologies used, configurations, 
+and possible entry points
+>>Gathering Intelligence for further exploitation or social engineering attacks. 
+(key personnel, email addresses, or patterns of behaviour)
+Active recon types
 
+                        ===types of recon.===
+---ACTIVE---
+*Port Scanning (Nmap, Masscan, Unicornscan) Can trigger firewalls and IDS.
+*Vuln. Scanning (Nessus [SQL injection+XSS], OpenVAS, and Nikto) High risk.
+*Network Mapping (Traceroute [shows potential net. hops and infrastructure]
+also Nmap) Medium to high risk.
+*Banner Grabbing (Netcat, curl [for web server banners on ports 80 or 443]) 
+Lowish risk
+*OS Fingerprinting (Nmap [-O], Xprobe2) Fairly low risk
+*Service Enumeration (nmap [for finding service versions w/ -sV]) Lowish risk
+*Web Spidering (to find web pages, directories, and files)
+(Burp Suite Spider, OWASP ZAP Spider, Scrapy (customisable)) Low to Medium risk
+can be detected if the spider dosn't try to mimic regular traffic.
+
+---PASSIVE--- (very low risk)
