@@ -42,8 +42,6 @@ that store information about registered internet resources. Primarily
 associated with domain names, WHOIS can also provide details about IP
 address blocks and autonomous system.
 
-BASIC USE: []$ whois <domain>
-
 RECORD CONTENTS
 *Domain Name: The domain name itself (e.g., example.com)
 *Registrar: The company where the domain was registered (e.g., GoDaddy, 
@@ -60,5 +58,10 @@ USES:
 *Discovering Network Infrastructure (like name servers and IP addresses)
 *Historical Data Analysis (like through https://whoisfreaks.com/)
 
+===USING WHOIS===
+INSTALL
+[]$ sudo apt update
+[]$ sudo apt install whois -y
 
+BASIC USE: []$ whois <domain>
 
