@@ -55,7 +55,8 @@ dnsenum --dnsserver <server ip> --enum -p 0 -s 0 -o subdomains.txt -f <wordlist>
 
                ===VIRTUAL HOST SUBDOMAIN FUZZING===
 ---setup for specific server ip---
-find the hosts file
+find the hosts file (it has no visable extension, "hosts" is the name of the
+file)
 WINDOWS: C:\Windows\System32\drivers\etc\hosts
 MACOS+LINUX: /etc/hosts
 
