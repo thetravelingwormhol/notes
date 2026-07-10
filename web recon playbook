@@ -1,4 +1,30 @@
-===
+===CERTIFICATE TRANSPARENCY DATABASE===
+MAIN SITE: https://crt.sh/
+
+COMMAND LINE USE: []$ curl -s https://crt.sh/\?q\=<domain>\&output\=json | jq .
+
+FILTER BY UNIQUE SUBDOMAINS:
+[]$ curl -s https://crt.sh/\?q\=<domain>\&output\=json | jq . | grep name | cut -d":" -f2 | grep -v "CN=" | cut -d'"' -f2 | awk '{gsub(/\\n/,"\n");}1;' | sort -u
+
+===MISC. FOOTPRINTING===
+>>identify non-third-party-hosted hosts ex.
+for i in $(cat subdomainlist);do host $i | grep "has address" | grep inlanefreight.com | cut -d" " -f1,4;done
+>>run things through https://www.shodan.io/ EX:
+for i in $(cat subdomainlist);do host $i | grep "has address" | grep inlanefreight.com | cut -d" " -f4 >> ip-addresses.txt;done
+THEN
+for i in $(cat ip-addresses.txt);do shodan host $i;done
+
+DOMAIN.GLASS: https://domain.glass/
+
+===CLOUD STORAGE===
+>>cloud storage may be in the DNS list from earlier 
+>>google dorking (search these):
+intext:<relevant name(s)> inurl:amazonaws.com
+intext:<relevant name(s)> inurl:blob.core.windows.net
+>>org. website source code: links to cloud-stored files are common in websites to reduce the
+storage burden on the web server 
+>>searching for buckets on https://grayhatwarfare.com/ (many companies also use abbreviations of the company name)
+(searching for leaked private and public SSH Keys (keyword "id_rsa") on there can be very handy)
 
 ===WHOIS===
 INSTALL:
@@ -8,7 +34,19 @@ INSTALL:
 BASIC USE: 
 []$ whois <domain>
 
+===DNS SERVERS===
+QUERYING FOR OTHER KNOWN NAME SERVERS: []$ dig ns <domain> @<ip>
+GETTING THE SERVER'S VERSION: []$ dig CH TXT version.bind <ip>
+ATTEMPT ZONE TRANSFER QUERY: []$ dig axfr <domain/subdomain> @<ip>
+QUERY ALL AVAILABLE RECORDS: []$ dig any <domain> @<ip>
+
+
 ===SUBDOMAIN BRUTEFORCE==
-[]$ dnsenum --enum <domain> -f <wordlist> -r 
+DNSENUM BASIC: []$ dnsenum --enum <domain> -f <wordlist> -r 
 (the -r option lets it brute force discovered subdomains for more subdomains)
 
+BASH BRUTE FORCE EX.
+[]$ for sub in $(cat /opt/useful/seclists/Discovery/DNS/subdomains-top1million-110000.txt);do dig $sub.inlanefreight.htb @10.129.14.128 | grep -v ';\|SOA' | sed -r '/^\s*$/d' | grep $sub | tee -a subdomains.txt;done
+
+DNSENUM W/ BRUTE FORCE EX.
+dnsenum --dnsserver <server ip> --enum -p 0 -s 0 -o subdomains.txt -f <wordlist> <domain/subdomain>
