@@ -338,3 +338,14 @@ Every time a browser visits a website, it checks the certificate timestamp
 (SCT) against public logs before establishing a secure connection.
 CT logs are continuisly monitored by several groups for anomalies.
 
+===CT logs for recon===
+*provide definitive records or subdomains
+*can reveal subdomains associated w/ outdated certificates that may have
+outdated software or configs.
+
+===sources of CT logs===
+*crt.sh: simple, easy, free
+*Censys: has free tier, allows in-depth analysis of certificates and helps
+find related certificates+hosts
+
+                    
