@@ -66,6 +66,9 @@ EX:
 127.0.0.1       localhost
 192.168.1.10    devserver.local
 
+NOTE: if the web server is on a non-default port, specify that in the url,
+not the hosts file, it will not work otherwise
+
 ---the fuzzing part---
 https://swisskyrepo.github.io/PayloadsAllTheThings/Virtual%20Hosts/
 
