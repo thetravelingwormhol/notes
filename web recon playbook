@@ -81,3 +81,15 @@ https://swisskyrepo.github.io/PayloadsAllTheThings/Virtual%20Hosts/
 *The -u flag specifies the target URL
 *The -w flag specifies the wordlist file
 *The --append-domain flag appends the base domain to each word in the wordlist.
+
+===FINGERPRINTING===
+---wafw00f---
+INSTALL: []$ sudo apt install wafw00f
+HELP: []$ wafw00f -h
+BASIC USE: []$ wafw00f https://example.com
+handy flags:
+-a: Test for all possible WAFs instead of stopping at the first one detected.
+-l: List all the WAF products that WAFW00F is capable of identifying.
+-p: Route your scan traffic through a specific proxy
+.-v: Display verbose output during the scan.
+
