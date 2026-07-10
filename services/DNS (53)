@@ -15,6 +15,13 @@ EX:
 127.0.0.1       localhost
 192.168.1.10    devserver.local
 
+===zones===
+a distinct part of the domain namespace that a specific entity or admin 
+manages, like a virtual container for a set of domain names 
+EX: example.com and all its subdomains would usualy belong to the same zone
+===zone file===
+a txt file on a DNS server defining the resource records within a zone
+
                     | DNS SERVER TYPES |
 ===from domain to ip===
 the chain of DNS servers used to get an ip acts a bit like a bucket brigade,
