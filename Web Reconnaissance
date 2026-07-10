@@ -348,4 +348,65 @@ outdated software or configs.
 *Censys: has free tier, allows in-depth analysis of certificates and helps
 find related certificates+hosts
 
-                    
+                        | fingerprinting |
+
+Fingerprinting focuses on extracting technical details about the technologies
+powering a website or web application. The digital signatures of web servers,
+operating systems, and software components can reveal critical info. Uses:
+*Targeted Attacks (focusing on vuln.s for the systems in use)
+*Identifying Misconfigurations, outdated software, and defualt settings
+*Prioritising Targets by value and weakness
+*helping build a Comprehensive Profile
+
+===techniques===
+*Banner Grabbing for services and web servers
+*Analysing HTTP Headers (The Server header typically discloses the web
+server software, while the X-Powered-By header might reveal additional 
+technologies like scripting languages or frameworks.)
+*Probing for Specific Responses (Sending specially crafted requests to the
+target can elicit unique responses that reveal specific tech or versions,
+like errors)
+*Analysing Page Content (A web page's content, including its structure,
+scripts, and other elements, can often provide clues about the underlying tech)
+
+===tools===
+*Wappalyzer: Browser extension and online service for website tech profiling.
+*BuiltWith: Web tech profiler that provides detailed reports on site's stack
+*WhatWeb: Command-line tool for website fingerprinting. (Uses a vast database
+of signatures to identify various web technologies.)
+*Nmap: Can be used with scripts for fingerprinting
+*Netcraft: Offers a range of sec, services, including site fingerprinting 
+wafw00f: Command-line tool specifically designed for identifying Web 
+Application Firewalls
+
+===using tools for fingerprinting===
+---wafw00f---
+INSTALL ON KALI: []$ sudo apt install wafw00f
+INSTALL W/ PIP: []$ pip3 install git+https://github.com/EnableSecurity/wafw00f
+HELP: []$ wafw00f -h
+BASIC USE: []$ wafw00f https://example.com
+handy flags:
+-a: Test for all possible WAFs instead of stopping at the first one detected.
+-l: List all the WAF products that WAFW00F is capable of identifying.
+-p: Route your scan traffic through a specific proxy
+.-v: Display verbose output during the scan.
+
+---curl---
+SITE BANNER GRAB: 
+[]$ curl -I <domain/url>
+(start with a domain then change the url field to any redirects in the output)
+
+---Nikto---
+a powerful open-source web server scanner, has fingerprinting capabilities
+INSTALL
+[]$ sudo apt update && sudo apt install -y perl
+[]$ git clone https://github.com/sullo/nikto
+[]$ cd nikto/program
+[]$ chmod +x ./nikto.pl
+(may need to manualy add the executable as an app)
+
+USE TUNING B FOR SOFTWARE IDENTIFICATION MODULES 
+[]$ nikto -h <domain/url> -Tuning b
+
+
+
