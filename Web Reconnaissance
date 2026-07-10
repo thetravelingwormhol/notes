@@ -37,6 +37,7 @@ and potential social engineering marks)
 for exposed creds or vuln.)
 
                            | WHOIS |
+
 Widely used query and response protocol designed to access databases
 that store information about registered internet resources. Primarily 
 associated with domain names, WHOIS can also provide details about IP
@@ -65,7 +66,8 @@ INSTALL
 
 BASIC USE: []$ whois <domain>
 
-                          | DNS |
+                                | DNS |
+
 ===DNS TOOLS:===
 *dig:	Versatile DNS lookup tool that supports various query types (A, MX, NS,
 TXT, etc.) and detailed output. Useful forManual DNS queries, zone transfers
@@ -171,6 +173,7 @@ for additional features such as larger message sizes and DNS Security
 Extensions (DNSSEC) support.
 
                           | Subdomains |
+
 ===potential valuable info on these===
 *Development and Staging Environments
 *Hidden Login Portals (for administrative panels, for instance)
@@ -185,6 +188,58 @@ the subdomain name to its corresponding IP address.
 ACTIVE SUBDOMAIN ENUMERATION
 involves directly interacting with the target domain's DNS servers
 *DNS zone transfer (to leak a complete list)
-*brute-force enumeration (dnsenum, ffuf, and gobuster)
+*brute-force enumeration (dnsenum, ffuf, and gobuster) (custom or common list)
 
+PASSIVE SUBDOMAIN ENUMERATION
+*Certificate Transparency (CT) logs (public repositories of SSL/TLS 
+certificates. Often include a list of associated subdomains in their 
+Subject Alternative Name (SAN) field)
+*search engines (By employing specialised search operators [e.g., site:]
+to filter results to only show subdomains related to the target domain)
+*online databases and tools to aggregate DNS data from multiple source
+
+===Subdomain Brute-force Enumeration===
+The process breaks down into four steps:
+(1) Wordlist Selection: Thselecting a wordlist containing potential subdomain 
+names. These wordlists can be:
+*General-Purpose: Containing a broad range of common subdomain names
+[e.g., dev, staging, blog, mail, admin, test]. This approach is
+useful when you don't know the target's naming conventions.
+*Targeted: Focused on specific industries, technologies, or naming 
+patterns relevant to the target. This approach is more efficient and 
+reduces the chances of false positives.
+*Custom: You can create your own wordlist based on specific keywords, 
+patterns, or intelligence gathered from other sources.
+(2) Iteration and Querying: A script or tool iterates through the 
+wordlist, appending each word or phrase to the main domain
+(3) DNS Lookup: A DNS query (typically A or AAAA) checks if it resolves to an IP
+(4)  If a subdomain resolves successfully, it's added to a list of valid 
+subdomains. Further validation steps might be taken to confirm the 
+subdomain's existence and functionality
+
+===tools for subdomain brute forcing===
+*dnsenum:	Comprehensive DNS enumeration tool that supports dictionary and 
+brute-force attacks for discovering subdomains.
+*fierce:	User-friendly tool for recursive subdomain discovery, featuring
+wildcard detection and an easy-to-use interface.
+*dnsrecon:	Versatile tool that combines multiple DNS reconnaissance techniques
+and offers customisable output formats.
+*amass:	Actively maintained tool focused on subdomain discovery, known for 
+its integration with other tools and extensive data sources.
+*assetfinder:	Simple yet effective tool for finding subdomains using various 
+techniques, ideal for quick and lightweight scans.
+*puredns:	Powerful and flexible DNS brute-forcing tool, capable of resolving a
+
+===DNSEnum===
+a comprehensive toolkit for DNS reconnaissance, functions include:
+*DNS Record Enumeration (including A, AAAA, NS, MX, and TXT records)
+*Zone Transfer Attempts (automatically attempts on discovered name servers)
+*Subdomain Brute-Forcing 
+*Google Scraping for subdomains that arn't listed in DNS records directly 
+*Reverse Lookups (potentially revealing other sites hosted on the same server)
+*WHOIS Lookups 
+
+                      ===USING DNS ENUM===
+[]$ dnsenum --enum <domain> -f <wordlist> -r 
+(the -r option lets it brute force discovered subdomains for more subdomains)
 
