@@ -4,7 +4,23 @@
 *does not have a central database, more like a library of phone books
 *DNS info is dristributed over many thousands of name servers
 
+===hosts file===
+local text file on an OS to cache domain name-to-ip conversions
+WINDOWS: C:\Windows\System32\drivers\etc\hosts
+MACOS+LUNUX: /etc/hosts
+
+FORMAT:
+<IP Address>    <Hostname> [<Alias> ...]
+EX:
+127.0.0.1       localhost
+192.168.1.10    devserver.local
+
                     | DNS SERVER TYPES |
+===from domain to ip===
+the chain of DNS servers used to get an ip acts a bit like a bucket brigade,
+all info has to be passed back to the server that requested it until it 
+reaches a computer
+
 ===DNS Root Server===
 The root servers of the DNS handle top-level domains (TLD) They are 
 the last instance and so are only requested if the name server does
