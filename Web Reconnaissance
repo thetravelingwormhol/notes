@@ -10,7 +10,7 @@ and possible entry points
 (key personnel, email addresses, or patterns of behaviour)
 Active recon types
 
-                        ===types of recon.===
+===types of recon.===
 ---ACTIVE---
 *Port Scanning (Nmap, Masscan, Unicornscan) Can trigger firewalls and IDS.
 *Vuln. Scanning (Nessus [SQL injection+XSS], OpenVAS, and Nikto) High risk.
@@ -58,7 +58,7 @@ USES:
 *Discovering Network Infrastructure (like name servers and IP addresses)
 *Historical Data Analysis (like through https://whoisfreaks.com/)
 
-===USING WHOIS===
+                          ===USING WHOIS===
 INSTALL
 []$ sudo apt update
 []$ sudo apt install whois -y
@@ -89,7 +89,7 @@ DNS. good for Collecting email addresses, employee info, and other data
 associated with a domain
 *Online DNS Lookup Services: Quick and easy DNS lookups
 
-===DIG===
+                          ===USING DIG===
 dig domain.com	Performs a default A record lookup for the domain.
 dig +short domain.com	Provides a short, concise answer to the query.
 dig domain.com A	Retrieves the IPv4 address (A record) associated with the 
@@ -169,3 +169,22 @@ An opt pseudosection can sometimes exist in a dig query.
 This is due to Extension Mechanisms for DNS (EDNS), which allows
 for additional features such as larger message sizes and DNS Security 
 Extensions (DNSSEC) support.
+
+                          | Subdomains |
+===potential valuable info on these===
+*Development and Staging Environments
+*Hidden Login Portals (for administrative panels, for instance)
+*Legacy Applications
+*Sensitive Information
+
+===Subdomain enumeration===
+*typically represented by A (or AAAA for IPv6) records, which map 
+the subdomain name to its corresponding IP address. 
+*CNAME records might be used to create aliases for subdomains
+
+ACTIVE SUBDOMAIN ENUMERATION
+involves directly interacting with the target domain's DNS servers
+*DNS zone transfer (to leak a complete list)
+*brute-force enumeration (dnsenum, ffuf, and gobuster)
+
+
