@@ -34,12 +34,14 @@ INSTALL:
 BASIC USE: 
 []$ whois <domain>
 
+===DIG FOR DNS SERVERS===
+[]$ dig +short NS <domain>
+
 ===DNS SERVERS===
 QUERYING FOR OTHER KNOWN NAME SERVERS: []$ dig ns <domain> @<ip>
 GETTING THE SERVER'S VERSION: []$ dig CH TXT version.bind <ip>
 ATTEMPT ZONE TRANSFER QUERY: []$ dig axfr <domain/subdomain> @<ip>
 QUERY ALL AVAILABLE RECORDS: []$ dig any <domain> @<ip>
-
 
 ===SUBDOMAIN BRUTEFORCE==
 DNSENUM BASIC: []$ dnsenum --enum <domain> -f <wordlist> -r 
