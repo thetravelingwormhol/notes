@@ -98,3 +98,16 @@ SITE BANNER GRAB:
 []$ curl -I <domain/url>
 (start with a domain then change the url field to any redirects in the output)
 
+---Nikto---
+a powerful open-source web server scanner, has fingerprinting capabilities
+INSTALL
+[]$ sudo apt update && sudo apt install -y perl
+[]$ git clone https://github.com/sullo/nikto
+[]$ cd nikto/program
+[]$ chmod +x ./nikto.pl
+(may need to manualy add the executable as an app)
+
+USE TUNING B FOR SOFTWARE IDENTIFICATION MODULES 
+[]$ nikto -h <domain/url> -Tuning b
+
+
