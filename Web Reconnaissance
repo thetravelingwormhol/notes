@@ -243,7 +243,8 @@ a comprehensive toolkit for DNS reconnaissance, functions include:
 []$ dnsenum --enum <domain> -f <wordlist> -r 
 (the -r option lets it brute force discovered subdomains for more subdomains)
 
-                        | Zone transfers |
+                            | Zone transfers |
+
 A DNS zone transfer is essentially a wholesale copy of all DNS records
 within a zone (a domain and its subdomains) from one name server to another.
 if not adequately secured, unauthorised parties can download the entire
@@ -265,3 +266,59 @@ transfer from a DNS server was common practice since it was easier.
 
                     ===USING DIG FOR ZONE TRANSFERS===
 []$ dig axfr @<server> <domain>
+
+
+                            | Virtual Hosts |
+Web servers like Apache, Nginx, or IIS are designed to host multiple websites or 
+applications on a single server. They achieve this through virtual hosting, which 
+allows them to differentiate between domains, subdomains, or even separate websites.
+This is achieved by leveraging the HTTP Host header, a piece of info included in every 
+HTTP request sent by a web browser.
+
+If a virtual host does not have a DNS record, you can still access it by modifying
+the hosts file on your local machine.
+
+Websites often have subdomains that are not public and won't appear in DNS records.
+These subdomains are only accessible internally or through specific configurations. 
+VHost fuzzing is a technique to discover public and non-public subdomains and VHosts
+by testing various hostnames against a known IP address.
+
+# Example of name-based virtual host configuration in Apache
+<VirtualHost *:80>
+    ServerName www.example1.com
+    DocumentRoot /var/www/example1
+</VirtualHost>
+
+<VirtualHost *:80>
+    ServerName www.example2.org
+    DocumentRoot /var/www/example2
+</VirtualHost>
+
+===TYPES OF V-HOSTING===
+1) Name-Based: relies solely on the HTTP Host header, most common and flexable
+[can have limitations with certain protocols like SSL/TLS]
+2) IP-Based Virtual Hosting: assigns a unique IP to each website, doesn't rely 
+on the Host header (can be expensive and less scalable)
+3) Port-Based Virtual Hosting: : Different sites have different ports on the
+same IP address, not as common or user friendly, may require port # in URL
+
+===V-Host discovery tools===
+while manual analysis of HTTP headers and reverse DNS lookups can be effective,
+specialized tools are often more efficient:
+*gobuster (Fast, supports multiple HTTP methods, can use custom wordlists)
+*Feroxbuster (Supports recursion, wildcard discovery, and various filters)
+*ffuf (fuzzes the "Host" header) (Custom wordlist input and filtering options)
+
+            ===using gobuster for subdomain v-host discovery===
+(sends HTTP requests with different Host headers to a IP)
+USE: 
+[]$ gobuster vhost -u http://<target_IP_address> -w <wordlist_file> --append-domain
+
+*The -u flag specifies the target URL
+*The -w flag specifies the wordlist file
+*The --append-domain flag appends the base domain to each word in the wordlist.
+ther arguments that are worth knowing:
+OPTIONAL BUT USEFUL FLAGS:
+*-t flag to increase the number of threads for faster scanning.
+*The -k flag can ignore SSL/TLS certificate errors.
+*the -o flag to save the output to a file for later analysis.
