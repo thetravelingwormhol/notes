@@ -324,3 +324,17 @@ OPTIONAL BUT USEFUL FLAGS:
 *-t flag to increase the number of threads for faster scanning.
 *The -k flag can ignore SSL/TLS certificate errors.
 *the -o flag to save the output to a file for later analysis.
+
+                    | Certificate Transparency Logs |
+Secure Sockets Layer/Transport Layer Security (SSL/TLS) protocol encrypts 
+communication between a browser and a website and relys on a digital certificate
+to verify the website's legitamacy. Since these can be impersonated, Certificate
+Transparency (CT) logs on Certificate Authority (CA) websites are needed.
+CT logs act as a global registry of certificates and help with
+*the Early Detection of Rogue Certificates
+*Accountability for Certificate Authorities
+*Strengthening the Web PKI (Public Key Infrastructure)
+Every time a browser visits a website, it checks the certificate timestamp
+(SCT) against public logs before establishing a secure connection.
+CT logs are continuisly monitored by several groups for anomalies.
+
