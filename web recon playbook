@@ -99,7 +99,6 @@ SITE BANNER GRAB:
 (start with a domain then change the url field to any redirects in the output)
 
 ---Nikto---
-a powerful open-source web server scanner, has fingerprinting capabilities
 INSTALL
 []$ sudo apt update && sudo apt install -y perl
 []$ git clone https://github.com/sullo/nikto
