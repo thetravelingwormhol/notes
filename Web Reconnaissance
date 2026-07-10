@@ -408,5 +408,20 @@ INSTALL
 USE TUNING B FOR SOFTWARE IDENTIFICATION MODULES 
 []$ nikto -h <domain/url> -Tuning b
 
+                             | Crawling |
+A web crawler starts with a seed URL, fetches this page, parses its content,
+and extracts all its links. It then adds these links to a queue and crawls
+them, repeating the process iteratively
+
+---strats---
+*Breadth-First Crawling:  prioritizes exploring a website's width before
+going deep.
+*depth-first crawling: follows a single path of links as far as possible 
+before backtracking
+
+---Extracting Valuable Info---
+*Links (Internal and External)
+*Comments 
+
 
 
