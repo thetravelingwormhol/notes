@@ -312,6 +312,8 @@ specialized tools are often more efficient:
             ===using gobuster for subdomain v-host discovery===
 (sends HTTP requests with different Host headers to a IP)
 USE: 
+[]$ gobuster vhost -u https://example.com -w /path/to/wordlist.txt
+OR
 []$ gobuster vhost -u http://<target-domain/ip?> -w <wordlist_file> --append-domain
 
 *The -u flag specifies the target URL
