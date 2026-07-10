@@ -34,7 +34,7 @@ INSTALL:
 BASIC USE: 
 []$ whois <domain>
 
-===DIG FOR DNS SERVERS===
+===FINDING DNS SERVERS===
 []$ dig +short NS <domain>
 
 ===DNS SERVERS===
