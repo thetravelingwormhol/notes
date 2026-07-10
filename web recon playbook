@@ -57,7 +57,7 @@ dnsenum --dnsserver <server ip> --enum -p 0 -s 0 -o subdomains.txt -f <wordlist>
 https://swisskyrepo.github.io/PayloadsAllTheThings/Virtual%20Hosts/
 
 (sends HTTP requests with different Host headers to a IP)
-[]$ gobuster vhost -u http://<target_IP_address/domain> -w <wordlist_file> --append-domain
+[]$ gobuster vhost -u http://<target_IP_address/domain>:<port (optional> -w <wordlist_file> --append-domain
 
 *The -u flag specifies the target URL
 *The -w flag specifies the wordlist file
