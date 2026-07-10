@@ -1,1 +1,14 @@
+===
+
+===WHOIS===
+INSTALL:
+[]$ sudo apt update
+[]$ sudo apt install whois -y
+
+BASIC USE: 
+[]$ whois <domain>
+
+===SUBDOMAIN BRUTEFORCE==
+[]$ dnsenum --enum <domain> -f <wordlist> -r 
+(the -r option lets it brute force discovered subdomains for more subdomains)
 
