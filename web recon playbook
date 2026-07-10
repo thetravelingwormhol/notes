@@ -84,7 +84,8 @@ https://swisskyrepo.github.io/PayloadsAllTheThings/Virtual%20Hosts/
 
 ===FINGERPRINTING===
 ---wafw00f---
-INSTALL: []$ sudo apt install wafw00f
+INSTALL ON KALI: []$ sudo apt install wafw00f
+INSTALL W/ PIP: []$ pip3 install git+https://github.com/EnableSecurity/wafw00f
 HELP: []$ wafw00f -h
 BASIC USE: []$ wafw00f https://example.com
 handy flags:
@@ -92,4 +93,8 @@ handy flags:
 -l: List all the WAF products that WAFW00F is capable of identifying.
 -p: Route your scan traffic through a specific proxy
 .-v: Display verbose output during the scan.
+
+SITE BANNER GRAB: 
+[]$ curl -I <domain/url>
+(start with a domain then change the url field to any redirects in the output)
 
