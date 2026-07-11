@@ -493,7 +493,13 @@ token issuances and more. This file has a number of uses, including:
 *Authorization Endpoint: Identifying the URL for user authorization requests.
 *Token Endpoint: Finding the URL where tokens are issued.
 *Userinfo Endpoint: Locating the endpoint that provides user information.
-
+2) JWKS URI: The jwks_uri reveals the JSON Web Key Set (JWKS), detailing 
+the cryptographic keys used by the server.
+3) Supported Scopes and Response Types Understanding which scopes and 
+response types are supported helps in mapping out the functionality
+and limitations of the OpenID Connect implementation.
+4) Algorithm Details: Information about supported signing algorithms
+can be crucial for understanding the security measures in place.
 
 
 
