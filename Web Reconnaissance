@@ -460,10 +460,42 @@ even if they fall under a broader Disallow rule. (ex: Allow: /public/)
 *Sitemap: URL to an XML sitemap to speed up crawling 
 (ex: Sitemap: https://www.example.com/sitemap.xml)
 
-===robots.txt in web recon===
+===uses for robots.txt in web recon===
 *Uncovering Hidden Directories
 *Mapping Basic Website Structure
 *Detecting Crawler Traps ("honeypot" directories in robots.txt)
+
+                        | Well-Known URIs |
+The .well-known standard  serves as a standardized directory within a site's 
+root domain. It's typically accessible via the /.well-known/ path and 
+centralized critical metadata. (including config files and inforelated to its
+services, protocols, and security mechanisms.)
+.well-known simplifies the discovery and access process for stakeholders
+
+IANA maintains a registry of .well-known URLs:
+https://www.iana.org/assignments/well-known-uris/well-known-uris.xhtml
+
+===notable URLs===
+security.txt (contact information for sec. researchers to report things)
+/.well-known/change-password
+openid-configuration (Defines configuration details for OpenID Connect)
+assetlinks.json (	Used for verifying ownership of digital assets)
+mta-sts.txt (Specifies the policy for SMTP MTA-STS to enhance email security.)
+
+===use in Web Recon===
+the .well-known URIs can be invaluable for discovering endpoints and
+config. details that can be further tested during a pen test. One
+particularly useful URI is openid-configuration. (part of the OpenID Connect
+Discovery protocol) This endpoint returns a JSON document containing
+metadata about the provider's endpoints, supported authentication methods,
+token issuances and more. This file has a number of uses, including:
+1) Endpoint Discovery:
+*Authorization Endpoint: Identifying the URL for user authorization requests.
+*Token Endpoint: Finding the URL where tokens are issued.
+*Userinfo Endpoint: Locating the endpoint that provides user information.
+
+
+
 
 
 
