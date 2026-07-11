@@ -267,8 +267,8 @@ transfer from a DNS server was common practice since it was easier.
                     ===USING DIG FOR ZONE TRANSFERS===
 []$ dig axfr @<server> <domain>
 
-
                             | Virtual Hosts |
+
 Web servers like Apache, Nginx, or IIS are designed to host multiple websites or 
 applications on a single server. They achieve this through virtual hosting, which 
 allows them to differentiate between domains, subdomains, or even separate websites.
@@ -326,6 +326,7 @@ OPTIONAL BUT USEFUL FLAGS:
 *the -o flag to save the output to a file for later analysis.
 
                     | Certificate Transparency Logs |
+
 Secure Sockets Layer/Transport Layer Security (SSL/TLS) protocol encrypts 
 communication between a browser and a website and relys on a digital certificate
 to verify the website's legitamacy. Since these can be impersonated, Certificate
@@ -408,7 +409,8 @@ INSTALL
 USE TUNING B FOR SOFTWARE IDENTIFICATION MODULES 
 []$ nikto -h <domain/url> -Tuning b
 
-                             | Crawling |
+                        | Crawling (Theory) |
+
 A web crawler starts with a seed URL, fetches this page, parses its content,
 and extracts all its links. It then adds these links to a queue and crawls
 them, repeating the process iteratively
@@ -422,6 +424,46 @@ before backtracking
 ---Extracting Valuable Info---
 *Links (Internal and External)
 *Comments 
+*page metadata (page titles, descriptions, keywords, author names, dates)
+*sensitive files (backup files [e.g., .bak, .old], configuration files
+[e.g., web.config, settings.php], log files [e.g., error_log, access_log],
+and other files containing passwords, API keys, or other confidential info.)
+
+                            | robots.txt |
+a file that provides a list of files or types of files a crawler should avoid
+===directives===
+robots.txt directives in robots.txt typically target specific user-agents
+EX:
+User-agent: * 
+Disallow: /private/
+(tells all user-agents (* is a wildcard) that they are not allowed to access
+any URLs that start with /private/)
+
+===robots.txt Structure===
+each set of instructions, or "record," separated by a blank line. Each 
+record consists of two main components:
+
+>>User-agent: This line specifies which crawler or bot the following rules 
+apply to. A wildcard (*) indicates that the rules apply to all bots.
+Specific user agents can also be targeted, such as "Googlebot" 
+(Google's crawler) or "Bingbot" (Microsoft's crawler).
+>>Directives: These lines provide specific instructions to the
+identified user-agent.
+
+---common directives---
+*Disallow: Specifies paths or patterns that the bot should not crawl.
+ex: Disallow: /admin/
+*Allow: Explicitly permits the bot to crawl specific paths or patterns,
+even if they fall under a broader Disallow rule. (ex: Allow: /public/)
+*Crawl-delay: Sets a delay (in seconds) between successive requests
+(ex: Crawl-delay: 10)
+*Sitemap: URL to an XML sitemap to speed up crawling 
+(ex: Sitemap: https://www.example.com/sitemap.xml)
+
+===robots.txt in web recon===
+*Uncovering Hidden Directories
+*Mapping Basic Website Structure
+*Detecting Crawler Traps ("honeypot" directories in robots.txt)
 
 
 
