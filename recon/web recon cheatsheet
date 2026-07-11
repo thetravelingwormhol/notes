@@ -56,7 +56,21 @@ BASH BRUTE FORCE EX.
 DNS SERVER SUBDOMAIN BRUTE FORCE EX.
 dnsenum --dnsserver <server ip> --enum -p 0 -s 0 -o subdomains.txt -f <wordlist> <domain/subdomain>
 
-               ===VIRTUAL HOST SUBDOMAIN FUZZING===
+DIRECT SUBDOMAIN BRUTE FORCE 
+[]$ gobuster dns -d example.com -w /path/to/wordlist.txt
+
+GOBUSTER OPTIONS
+-i or --show-ips: Displays the resolved IP address next to the discovered 
+subdomain.
+-t or --threads: Sets the number of concurrent threads (default is 10, 
+but 30-50 is standard for faster scans).
+-r or --resolver: Specifies a custom DNS server to use for lookups 
+instead of your default (e.g., -r 1.1.1.1).
+-o or --output: Writes the results to a text file for later analysis.
+-k or --skip-tls-verification: Skips SSL certificate verification 
+for secure connections
+             
+===VIRTUAL HOST SUBDOMAIN FUZZING===
 ---setup for specific server ip---
 find the hosts file (it has no visable extension, "hosts" is the name of the
 file)
