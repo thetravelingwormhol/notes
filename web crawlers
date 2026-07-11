@@ -18,4 +18,12 @@ hard to set up but invaluable for large-scale recon projects
 ===ReconSpider===
 SETUP
 []$ wget -O ReconSpider.zip https://academy.hackthebox.com/storage/modules/144/ReconSpider.v1.2.zip
+(or get it from this repo.)
 []$ unzip ReconSpider.zip
+
+USE 
+[]$ python3 ReconSpider.py <http://seed-url>
+
+RESULTS
+After running ReconSpider.py, the data will be saved in "results.json"
+(the form_field section is usefull for exploit testing)
