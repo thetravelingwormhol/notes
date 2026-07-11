@@ -1,9 +1,12 @@
-http://inlanefreight.htb:32750
+http://inlanefreight.htb:31050
 
 --web1337.inlanefreight.htb--
-http://web1337.inlanefreight.htb:32750/index.html
-http://web1337.inlanefreight.htb:32750/index-2.html
-http://web1337.inlanefreight.htb:32750/index-3.html
-http://web1337.inlanefreight.htb:32750/admin_h1dd3n
+http://web1337.inlanefreight.htb:31050/index.html
+http://web1337.inlanefreight.htb:31050/index-2.html
+http://web1337.inlanefreight.htb:31050/index-3.html
+http://web1337.inlanefreight.htb:31050/admin_h1dd3n
 
- gobuster vhost -u http://web1337.inlanefreight.htb:32750 -w <wordlist_file> --append-domain
+---dev.web1337.inlanefreight.htb:31050---
+http://dev.web1337.inlanefreight.htb:31050/index-334.html
+
+ gobuster vhost -u http://web1337.inlanefreight.htb:31050 -w /opt/useful/seclists/Discovery/DNS/subdomains-top1million-20000.txt --append-domain
