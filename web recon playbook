@@ -114,8 +114,23 @@ USE TUNING B FOR SOFTWARE IDENTIFICATION MODULES
 scan for crawler honeypots, hidden dir.s, sitemap, rules, ect.
 
 ---.well-known---
+SEARCH THE IANA Registry:
+https://www.iana.org/assignments/well-known-uris/well-known-uris.xhtml
+
 find the https://example.com/.well-known/openid-configuration endpoint, look
-in the json for 
+in the json for:
+*Authorization Endpoint: Identifying the URL for user authorization requests.
+*Token Endpoint: Finding the URL where tokens are issued.
+*Userinfo Endpoint: Locating the endpoint that provides user information.
+*JWKS URI: The jwks_uri reveals the JSON Web Key Set (JWKS), detailing 
+the cryptographic keys used by the server.
+*Supported Scopes and Response Types Understanding which scopes and 
+response types are supported helps in mapping out the functionality
+and limitations of the OpenID Connect implementation.
+*algorithm Details: Information about supported signing algorithms
+can be crucial for understanding the security measures in place.
+
+
 
 
 
