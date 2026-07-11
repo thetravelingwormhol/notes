@@ -1,0 +1,20 @@
+                          | FinalRecon |
+===included info:===
+*Header Information: Reveals server details, technologies used, and 
+potential security misconfigurations.
+*Whois Lookup: Uncovers domain registration details,
+including registrant information and contact details.
+*SSL Certificate Information: Examines the SSL/TLS certificate for 
+validity, issuer, and other relevant details.
+*Crawler (does basicaly everything you'd want it to)
+*DNS Enumeration: Queries over 40 DNS record types, including 
+DMARC records for email security assessment.
+*Subdomain Enumeration: Leverages multiple data sources (crt.sh, AnubisDB,
+ThreatMiner, CertSpotter, Facebook API, VirusTotal API, Shodan API,
+BeVigil API) to discover subdomains.
+*Directory Enumeration: Supports custom wordlists and file extensions 
+to uncover hidden directories and files.
+*Wayback Machine: Retrieves URLs from the last five years to analyse website
+changes and potential vulnerabilities.
+
+===
