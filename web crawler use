@@ -1,1 +1,8 @@
-
+                          | Web Crawlers |
+===Popular Web Crawlers===
+1) Burp Suite Spider:  excels at mapping out web applications, identifying 
+hidden content, and uncovering potential vulnerabilities.
+2) OWASP ZAP (Zed Attack Proxy): ZAP is a free, open-source web app. security
+scanner. It can be used in automated and manual modes and includes a spider 
+component to crawl web applications and identify potential vulnerabilities.
+3) Scrapy (Python Framework) 
