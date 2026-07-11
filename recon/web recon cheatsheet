@@ -56,7 +56,7 @@ BASH BRUTE FORCE EX.
 DNS SERVER SUBDOMAIN BRUTE FORCE EX.
 dnsenum --dnsserver <server ip> --enum -p 0 -s 0 -o subdomains.txt -f <wordlist> <domain/subdomain>
 
-DIRECT SUBDOMAIN BRUTE FORCE 
+GOBUSTER SUBDOMAIN BRUTE FORCE 
 []$ gobuster dns -d example.com -w /path/to/wordlist.txt
 
 GOBUSTER OPTIONS
