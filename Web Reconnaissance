@@ -501,7 +501,71 @@ and limitations of the OpenID Connect implementation.
 4) Algorithm Details: Information about supported signing algorithms
 can be crucial for understanding the security measures in place.
 
+                        | Search Engine Discovery |
+search engine discovery or OSINT (Open Source Intelligence) gathering,
+involves using search engines to uncover info about target sites, 
+organisations, and individuals. 
+NOTE: Search engines do not index all info, and some data may be hidden 
+or protected.
 
+Offensive uses: Security Assessment: Identifying vulnerabilities, 
+exposed data, and potential attack vectors.
 
+===Search Operators===
+(NOTE: the exact syntax varies slightly between search engines)
+BASIC USE: <op_name>:<parameter> <parameter2>
+*site:	Limits results to a specific website or domain. (ex. site:example.com)
+*inurl:	Finds pages with a specific term in the URL. (like login pages)
+*filetype:	Searches for files of a particular type. (ex: filetype:pdf)
+*intitle: Finds pages with a specific term in the title
+(ex: intitle:"confidential report")
+*intext:/inbody: Searches for a term within the body text of pages.
+(ex: intext:"password reset")
+*cache: Displays the cached version of a webpage to see previous content
+*related: Finds websites related to a specific webpage. 
+(ex: related:example.com)
+*info: Provides a summary of information about a webpage.
+*define: Provides definitions of a word or phrase (ex: define:phishing)
+*numrange: Searches for numbers within a specific range.
+(ex: site:example.com numrange:1000-2000 [Find pages on example.com 
+containing numbers between 1000 and 2000.])
+*allintext: Finds pages containing all specified words in the body text.
+(ex. allintext:admin password reset [Search for pages containing both
+"admin" and "password reset" in the body text.])
+*allinurl: Finds pages containing all specified words in the URL.
+(ex: allinurl:admin panel [Look for pages with "admin" and "panel" in the URL])
+*allintitle: Finds pages containing all specified words in the title.
+(ex: allintitle:confidential report 2023)
+*AND: Narrows results by requiring all terms to be present.
+ex: site:example.com AND (inurl:admin OR inurl:login)
+^ Finds admin or login pages specifically on example.com.
+*OR Broadens results by including pages with any of the terms.
+ex:"linux" OR "ubuntu" OR "debian" (Search for webpages mentioning 
+Linux, Ubuntu, or Debian.)
+*NOT Excludes results containing the specified term.
+* * (wildcard) Represents any character or word.
+*.. (range search) Finds results within a specified numerical range.
+*" " Searches for exact phrases.
+*- (minus sign) Excludes terms from the search results.
+(ex: site:news.com -inurl:sports [excludes sports in url])
+
+===Google Dorking===
+
+LIST OF HANDY GOOGLE DORKS:
+https://www.exploit-db.com/google-hacking-database (searchable)
+https://gist.github.com/blacknon/de581f32be3fb001fdc15b34d804dd16
+
+*Finding Login Pages:
+site:example.com inurl:login
+site:example.com (inurl:login OR inurl:admin)
+*Identifying Exposed Files:
+site:example.com filetype:pdf
+site:example.com (filetype:xls OR filetype:docx)
+*Uncovering Configuration Files:
+site:example.com inurl:config.php
+site:example.com (ext:conf OR ext:cnf) (searches for extensions commonly used for configuration files)
+*Locating Database Backups:
+site:example.com inurl:backup
+site:example.com filetype:sql
 
 
