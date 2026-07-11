@@ -1,4 +1,9 @@
 http://inlanefreight.htb:32750
-web1337.inlanefreight.htb
+
+--web1337.inlanefreight.htb--
+http://web1337.inlanefreight.htb:32750/index.html
+http://web1337.inlanefreight.htb:32750/index-2.html
+http://web1337.inlanefreight.htb:32750/index-3.html
+http://web1337.inlanefreight.htb:32750/admin_h1dd3n
 
  gobuster vhost -u http://web1337.inlanefreight.htb:32750 -w <wordlist_file> --append-domain
