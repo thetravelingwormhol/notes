@@ -109,4 +109,13 @@ INSTALL
 USE TUNING B FOR SOFTWARE IDENTIFICATION MODULES 
 []$ nikto -h <domain/url> -Tuning b
 
+===MANUAL STEPS===
+---robots.txt---
+scan for crawler honeypots, hidden dir.s, sitemap, rules, ect.
+
+---.well-known---
+find the https://example.com/.well-known/openid-configuration endpoint, look
+in the json for 
+
+
 
