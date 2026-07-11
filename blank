@@ -1,2 +1,4 @@
 http://inlanefreight.htb:32750
 web1337.inlanefreight.htb
+
+ gobuster vhost -u http://web1337.inlanefreight.htb:32750 -w <wordlist_file> --append-domain
