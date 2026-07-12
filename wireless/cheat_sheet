@@ -1,4 +1,4 @@
-SETUP (best to keep this as a bash script):
+SETUP (RUN AS SUDO, also, best to keep this as a bash script):
 airmon-ng check kill
 airmon-ng start wlan0
 ip link set wlan0 down
