@@ -1,0 +1,9 @@
+SETUP (best to keep this as a bash script):
+airmon-ng check kill
+airmon-ng start wlan0
+ip link set wlan0 down
+ip link set wlan0 name wlan0mon
+airodump-ng wlan0mon
+
+(this kills conflicting processes, puts the card into monitor mode, then changes
+wlan0 to wlan0mon?)
