@@ -9,10 +9,11 @@ banner, hostmap-crtsh (uses Certificate Transparency logs to find subdomains tie
 dns-brute (subdomain BF) http-enum (web dir enum.), http-headers (http server headers),
 http-robots.txt (parses rbts.txt for paths), http-brute (brute forces web forms), 
 smb-os-discovery (windows info), smb-enum-shares (lists net. shares), 
-ssl-heartbleed (cheacks TLS/SSL service for hearbleed vul.), ssh-brute (ssh brute force), 
-ftp-anon (checks ftp ser. for anon login)
+ssl-heartbleed (must specify a port [almost always 443], cheacks TLS/SSL service for hearbleed v
+ul.), ssh-brute (ssh brute force), ftp-anon (checks ftp ser. for anon login)
 
---script=asn-query,whois,ip-geolocation-maxmind (find info on an ip)
+--script=asn-query,whois,ip-geolocation-maxmind (find geo, asn, and geo
+info on an ip)
 
 SCRIPT CATEGORIES: vuln, safe, nmap, nmap --script "http-*" (all http vuln. checks)
 
