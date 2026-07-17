@@ -93,7 +93,7 @@ RULING OUT UDP
 IP SPOOFING AND DNS PROXYING
 -S <decoy-ip>
 -D RND:<# of decoys>    (use -sS does not work with UDP scans, most ICMP ping types? or TCP connect scans -sT, or version or OS detection) (can be a SYN flood, 128 max)
---source-port <port> (53 is good for dns proxying)
+--source-port <port> (53 is good, 80 or other trusted ports can also work)
 --dns-server <ns>,<ns> (specify DNS server)
 
 (1st 3 exploit loophole in the TCP RFC to differentiate between open and closed ports)
