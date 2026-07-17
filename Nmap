@@ -113,14 +113,14 @@ you may omit <username>:<password>, in which case anonymous login credentials ar
 MISC.
 --randomize-hosts               shuffle host order, can make scanning less obvious (esp. w/ slow timing)
 --data-length <#>               appends random bytes to packet (combine w/ randomize-hosts for better odds)
---proxies <Comma-separated URLs> (URL format proto://host:port) only good for version and NSE scans. only use HTTP and SOCKS4. proxies.  lower --max-parallelism, timeouts, and other timing sinks
 --ip-options "L <IP>"           loose-source-route packets through machine(s) (multiple ips can be specified if seperated by spaces) this specifies machines to be on the route
 -g <port>                       source port manipulation (try 53,20,88,67)
 --ttl <value>                   Sets the IPv4 time-to-live field in sent packets to the given value.
 -6 <domain name>                IPv6 scan
 --spoof-mac                     spoof MAC adress (0 for random Ex.s: Apple, 0, 01:02:03:04:05:06, deadbeefcafe, 0020F2, and Cisco.)
                                 (USE: --send-eth FOR THIS ONE) (only affects raw packet scans such as SYN scan or OS detection,)
-                                   
+--proxies <Comma-separated URLs> (URL format proto://host:port) only good for version and NSE scans. only use HTTP and SOCKS4. proxies.  lower --max-parallelism, timeouts, and other timing sinks
+
 FRAGMENTATION (sniff to see if OS is actualy doing it, only works w/ basic scans)
 -f                              fragment packets into 8 byte pieces (every -f adds 8 bytes)
 --mtu                           maximum fragment data bytes (must be a multiple of eight)
