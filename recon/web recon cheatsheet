@@ -104,6 +104,9 @@ https://swisskyrepo.github.io/PayloadsAllTheThings/Virtual%20Hosts/
 *The --append-domain flag appends the base domain to each word in the wordlist.
 
 ===FINGERPRINTING===
+---wappalizer---
+this is a firefox extension
+
 ---wafw00f---
 INSTALL ON KALI: []$ sudo apt install wafw00f
 INSTALL W/ PIP: []$ pip3 install git+https://github.com/EnableSecurity/wafw00f
