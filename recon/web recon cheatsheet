@@ -130,6 +130,15 @@ INSTALL
 USE TUNING B FOR SOFTWARE IDENTIFICATION MODULES 
 []$ nikto -h <domain/url> -Tuning b
 
+---whatweb---
+HELP: [] whatweb -h
+Scan a single website: [] whatweb example.com
+Scan multiple targets from a text file: [] whatweb --input-file=urls.txt
+Control the aggression level: (from stealthy 1 to aggressive 3/4 for 
+deeper probing): [] whatweb -a 3 example.com
+Output results in a machine-readable format:
+[] whatweb --log-json=results.json example.com
+
 ===MANUAL STEPS===
 ---robots.txt---
 scan for crawler honeypots, hidden dir.s, sitemap, rules, ect.
