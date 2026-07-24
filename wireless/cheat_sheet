@@ -10,3 +10,6 @@ airodump-ng wlan0mon
 
 (this kills conflicting processes, puts the card into monitor mode, then changes
 wlan0 to wlan0mon?, then starts airdump)
+
+RETURN ADAPTER TO NORMAL?
+sudo airmon-ng stop [interface]
