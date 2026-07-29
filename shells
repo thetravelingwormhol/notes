@@ -5,7 +5,7 @@ PAYLOAD ALL THE THINGS REVERSE: https://swisskyrepo.github.io/InternalAllTheThin
 MISC. SHELLS 1: https://highon.coffee/blog/reverse-shell-cheat-sheet/
 
 ===WINDOWS shells===
-RUNNING a CMD in POWERSHELL
+RUNNING a CMD command in POWERSHELL
 cmd.exe /c "<command"
 
 WINDOWS COMMAND PROMPT:
