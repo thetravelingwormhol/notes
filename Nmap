@@ -1,3 +1,9 @@
+                                 | CANNED SCANS |
+===local net scans===
+nmap -sn <GATEWAY>.1-255                      ping scan, gives quick and low-key overview of local net
+nmap -Pn -p 80,433             webserver scan
+
+
 nc -nv <IP> <PORT>                                     banner grabbing
 ncat -nv --source-port <port> <ip> <port>              banner grabbing from specific port
 sudo tcpdump -i eth0 host <local> and <remote>         intercept trafic
