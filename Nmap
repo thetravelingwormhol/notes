@@ -1,7 +1,7 @@
                                  | CANNED SCANS |
 ===local net scans===
-nmap -sn <GATEWAY>.1-255                      ping scan, gives quick and low-key overview of local net
-nmap -Pn -p 80,433             webserver scan
+nmap -sn <GATEWAY>.1-255              ping scan, gives quick and low-key overview of local net
+nmap -Pn -p 80,433                    webserver scan
 
 
 nc -nv <IP> <PORT>                                     banner grabbing
