@@ -14,5 +14,9 @@ airodump-ng wlan0mon
 (this kills conflicting processes, puts the card into monitor mode, then changes
 wlan0 to wlan0mon?, then starts airdump)
 
+(NETHUNTER) AIRDUMP USE 
+airodump-ng wlan0
+NOTE!!! the interface is unstable, turn off and on wifi then run, if that fails, fiddle with it
+
 RETURN ADAPTER TO NORMAL?
 sudo airmon-ng stop [interface]
