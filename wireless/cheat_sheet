@@ -1,6 +1,9 @@
 (https://www.aircrack-ng.org/doku.php?id=newbie_guide)
 (https://web.archive.org/web/20260411175159/https://www.aircrack-ng.org/doku.php?id=newbie_guide)
 
+VIEW ACTIVE INTERFACES
+iw dev
+
 AIRDUMP USE (RUN AS SUDO, also, best to keep this as a bash script):
 airmon-ng check kill
 airmon-ng start wlan0
