@@ -1,3 +1,7 @@
+FINDING GATEWAY
+[]$ ip route | grep default 
+(The address listed after via is your default gateway)
+
 ------------
  EXAMPLE
 ------------
