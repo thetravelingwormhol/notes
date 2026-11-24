@@ -6,7 +6,7 @@ Ubuntu Desktop (OS) — 192.168.101.186 (IP Address) — Victim
 Gateway/Router — 192.168.208.7 (IP Address) — Gateway
 
 1. Enable Packet Forwarding on Kali
-[]$ Echo 1 > /proc/sys/net/ipv4/ip_forward
+[]$ echo 1 > /proc/sys/net/ipv4/ip_forward
 2. Launch ARP Spoofing with arpspoof
 
 I used arpspoof from the dsniff package:
