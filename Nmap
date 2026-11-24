@@ -389,9 +389,9 @@ from the external network or the internal network.
 NOTE: statefull firewalls can tell if a connection was established internaly in the
 first place, blocking this kind of scan 
 
-STATEFULL OR NO? : ACK scans that mark in many or all scanned ports FILTERED are
-ussualy stateless (barring forgery), while scans with largely filtered ports 
-tend to be stateful 
+STATEFULL OR NO? :"If ACK scan shows some ports as "filtered," then it is likely 
+a stateful firewall. If all show as "unfiltered," but a regular SYN scan shows some 
+as "filtered," then it is a stateless firewall."
 
 USES OF UNFILTERED? PORTS
 >determining which IP addresses are in use
