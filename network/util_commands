@@ -21,8 +21,10 @@ requires sudo.	(sudo traceroute -T -p 443 google.com
 ---How to Read the Output----
 • Hop Number. The first column (1, 2, 3) indicates how many routers away the node is from your machine.
 • Router Identity. Shows the hostname and IP address of the router at that hop.
-• Round-Trip Times (RTT). By default, traceroute sends three probe packets per hop and displays the response time in milliseconds for each.
-• Asterisks (* * *). Indicates that the router did not respond before the timeout. This usually happens because the router is configured to deprioritize or block probe packets (ICMP/UDP) rather than an actual outage
+• Round-Trip Times (RTT). By default, traceroute sends three probe packets per hop and displays the response 
+time in milliseconds for each.
+• Asterisks (* * *). Indicates that the router did not respond before the timeout. This usually happens because 
+the router is configured to deprioritize or block probe packets (ICMP/UDP) rather than an actual outage
 
                                     | windows |
 IPCONFIG
