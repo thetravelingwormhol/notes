@@ -26,6 +26,11 @@ time in milliseconds for each.
 • Asterisks (* * *). Indicates that the router did not respond before the timeout. This usually happens because 
 the router is configured to deprioritize or block probe packets (ICMP/UDP) rather than an actual outage
 
+DIG
+A lookup | dig <domain>
+reverse lookup | dig -x <ip>
+any lookup | dig <destination> ANY
+
                                     | windows |
 IPCONFIG
 use | ipconfig
