@@ -1,5 +1,8 @@
+                                    | most OSes |
+ARP
+view arp table for local subnet | arp -a
 
-                                     | linux |
+                                        | linux |
 IFCONFIG
 basic use | ifconfig 
 use for 1 interface | ifconfig <interface name>
