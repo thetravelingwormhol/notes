@@ -1,0 +1,27 @@
+                                              | windows |
+IPCONFIG
+use | ipconfig
+
+NETSTAT
+• netstat -ano — Shows all connections and listening ports with numerical IP addresses/ports and Process 
+IDs (PIDs).
+• netstat -b — Shows the executable (.exe) involved in creating each connection (requires an elevated
+prompt).
+• netstat -r — Displays the IP routing table.
+• netstat -s — Shows per-protocol statistics (TCP, UDP, ICMP, IP, and IPv6 equivalents).
+• netstat -e — Displays Ethernet interface statistics (bytes sent/received, packets).
+• netstat -ano 5 — Refreshes output every 5 seconds; press Ctrl + C to stop
+
+TRACECERT
+use | tracert <destination, ip or domain>
+• ICMP Echo Requests: Windows tracert sends ICMP Echo Request packets with increasing Time-To-Live
+(TTL) values to map each router ("hop") along the path.
+• Latency & Hops: Each hop displays round-trip times (in milliseconds) for three probe packets along
+with the router's hostname and IP address.
+• Asterisks (*): A row of asterisks means a router timed out or blocked/rate-limited ICMP responses—not 
+necessarily that the network is broken.
+Common Options
+• -d — Skips DNS hostname resolution for faster results.
+• -h <max_hops> — Sets the maximum number of hops (default is 30).
+• -w <timeout> — Sets the timeout in milliseconds to wait for each reply (default is 4000 ms).
+• -4 / -6 — Forces IPv4 or IPv6 only
