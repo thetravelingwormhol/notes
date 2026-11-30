@@ -29,7 +29,7 @@ the router is configured to deprioritize or block probe packets (ICMP/UDP) rathe
 DIG
 A lookup | dig <domain>
 reverse lookup | dig -x <ip>
-any lookup | dig <destination> ANY
+any lookup | dig <destination, works best w/ a main domain> ANY
 
                                     | windows |
 IPCONFIG
