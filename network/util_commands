@@ -1,4 +1,10 @@
-                                              | windows |
+
+                                     | linux |
+IFCONFIG
+basic use | ifconfig 
+use for 1 interface | ifconfig <interface name>
+
+                                    | windows |
 IPCONFIG
 use | ipconfig
 
