@@ -8,6 +8,8 @@ TRACEROUTE
 basic use | traceroute <site/ip>
 Use code with caution.
 ---Options---
+-q number of probes per each hop | -q <nqueries>
+-F Do not fragment packet
 -g route packet through a gateway (traceroute -g 192.168.43.45 google.com
 -p set dest. port (traceroute  -p 20292 google.com
 "PACKET LENGTH" option to set packet length (traceroute  google.com 100
@@ -20,7 +22,7 @@ requires sudo.	(sudo traceroute -T -p 443 google.com
 -m	Max hops. Sets the maximum number of hops to trace (default is 30).	traceroute -m 15 google.com
 -w	Wait time. Sets how many seconds to wait for a response per probe (default is 5.0s).	
 (traceroute -w 2 google.com
--4 / -6	Force IP version. Forces IPv4 or IPv6 resolution.	traceroute -6 google.com
+-4 / -6	Force IP version. Forces IPv4 or IPv6 resolution.	(traceroute -6 google.com
 ---How to Read the Output----
 • Hop Number. The first column (1, 2, 3) indicates how many routers away the node is from your machine.
 • Router Identity. Shows the hostname and IP address of the router at that hop.
