@@ -1,1 +1,24 @@
+NOTE: not all syntax is identical across all manufacturers
+
+show mac table for switch (cisco ver.) | show mac-address-table
+
+list routes in *routing table* | (gen.) "show route" | (cisco) show ip route
+(NOTE: go through whole table to find most specific route)
+
+show status of an interface | (gen.) "show interface" | 
+(ex: show interfaces FastEthernet 0/0) <--- 100MB interface on slot 0 ^ port 0
+(shows status of interface, config info, errors, performance)
+
+view config file | "show config" | (ex: show running-config)
+(dif. format and syntax per man.uf)
+
+show arp cache | "show arp" | (ex: show arp)
+(usefull for seeing if a device sees the MAC for an IP or vice-versa)
+
+show vlan info | "show vlan" 
+(lists all vlans on device and assigned interfaces+see default vlan info
+
+power of ethernet info | "show power"
+(display power status and usage per interface + whether you have enough WATs
+left to provide more POE)
 
