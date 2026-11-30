@@ -32,6 +32,11 @@ List Only Listening UNIX Ports | netstat -lx
 -r: Display Kernel Routing Table 
 ( displays the kernel routing table, showing the destination network, 
 gateway, and network interface.) | netstat -r
+ -i : Display Network Interfaces!!!!!!!! | netstat -i
+Display Extended Information on Interfaces | netstat -ie
+-s : Display Network Statistics | netstat -s
+List Statistics for TCP Ports | netstat -st
+-c : refresh display | netstat -c
 
 IFCONFIG
 basic use | ifconfig 
