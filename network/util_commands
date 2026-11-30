@@ -3,6 +3,36 @@ ARP
 view arp table for local subnet | arp -a
 
                                         | linux |
+NETSTAT
+--list all active network connections and listening ports on the system--
+| netstat -a
+--Display Listening TCP and UDP Ports--
+(Displays all TCP and UDP ports that are currently in the LISTEN state,
+It is commonly used by system administrators to quickly identify which 
+services are accepting incoming network connections on the system)
+| netstat -tuln
+*options for this*
+-t: Displays TCP connections.
+-u: Displays UDP connections.
+-l: Shows only listening sockets.
+-n: Displays addresses and port numbers in numeric format instead of resolving service names.
+-----------------------------------------------------------
+Display All Connections and Listening Ports | netstat -a
+Get Port on Which a Program is Running: []$ netstat -ap | grep ssh
+Display all TCP Connections | netstat -at
+display all UDP connections | netstat -au
+Display Listening Ports | netstat -l
+List Only Listening TCP Ports | netstat -lt
+List Only Listening UDP Ports | netstat -lu
+List Only Listening UNIX Ports | netstat -lx
+(For those working with UNIX systems)
+-p: show Process ID and Program Name for each connection | netstat -pt
+-n : Display Numerical Addresses (skips DNS resolution)
+ Identify Process Using a Particular Port | netstat -an | grep ':80'
+-r: Display Kernel Routing Table 
+( displays the kernel routing table, showing the destination network, 
+gateway, and network interface.) | netstat -r
+
 IFCONFIG
 basic use | ifconfig 
 use for 1 interface | ifconfig <interface name>
