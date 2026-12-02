@@ -19,6 +19,7 @@ comp.s are on same local net)
 *for PC2 enter 192.168.1.20 for IP, same mask
 *test connection by clicking PC1, opening command prompt
 and pinging PC2's IP
+
 ---LAB 2: configure static routing w/ 3 routers---
 *place 3 1841 routers 
 *place 3 2960-24TT switches below routers
@@ -34,5 +35,41 @@ with automatic ethernet cable selector
 *connect router0 to 1 and 1 to 2 with serial DTE cable
 (red squigly one)
 *add ip labels as shown in "image (1).png"
+(to add a label click label button, write txt,
+then right click off of the label)
+*open PC0 and configure ip settings frm desktop as follows:
+ipv4 address: 192.168.1.2
+subnet mask: 255.255.255.0
+default gateway: 192.168.1.1
+*configure PC1 the same way but w/ 2 in the second
+to last octets instead of 1 for the address and mask
+fields
+*config PC2 the same way but w/ 3 instead of 2
+(start configuring router interfaces)
+*open router0 go to config tab, select fast ethernet interface
+connected to switch 0
+*enter 192.168.1.1 as ip and 255.255.255.0 as mask
+*then check the "On" box to turn the interface on
+*select the seriel interface connected to router1
+*enter 192.168.4.1 as the IP, enter 255.255.255.0 
+as the subnet mask
+*turn the interface on
+for router1:
+*go to ethernet interface 
+*enter 192.168.2.1 as ip and 255.255.255.0 as mask
+*turn interface on
+*go to serial interface, enter 192.168.4.2 as ip
+and 255.255.255.0 as subnet mask, then turn interface on
+*configure other serial interface connected to router 2,
+enter 192.168.5.1 as ip and 255.255.255.0 as mask, turn on
+for router 2:
+*go to serial interface, enter 192.168.5.2 as IP and usaul mask,
+turn on
+*configure ethernet interface with 192.168.3.1 as IP and us. mask
+
+
+
+
+
 
 
