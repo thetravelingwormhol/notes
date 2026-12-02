@@ -66,7 +66,22 @@ for router 2:
 *go to serial interface, enter 192.168.5.2 as IP and usaul mask,
 turn on
 *configure ethernet interface with 192.168.3.1 as IP and us. mask
-
+(begin configing static routes)
+*click --router0--, go to config tab, select static
+*add route to 192.168.2.0 network by putting that in network field
+*add us. mask
+*set next hop to 192.168.4.2 (which is router1), then click add
+*next add route to 192.168.5.0 network with us. mask and 192.168.4.2
+as next hop
+*add route to 192.168.3.0 net, us. mask, 192.168.4.2 as next hop
+*click --router1--, go to config tab, select static
+*add route to 192.168.1.0, us. mask, next hop of 192.168.4.1
+*add route to 192.168.3.0, us. mask, next hop of 192.168.5.2
+*go to --router2--, go to config tab, select static 
+*add hop w/ net 192.168.2.0, us. mask, 192.168.5.1 as nxt hop
+*add hop w/ net 192.168.4.0, us. mask, 192.168.5.1 as nxt hop
+*add hop w/ net 192.168.1.0, us. mask, 192.168.5.1 as nxt hop
+ 
 
 
 
