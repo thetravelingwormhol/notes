@@ -33,5 +33,6 @@ on and repeat for routers 1 and 2
 with automatic ethernet cable selector
 *connect router0 to 1 and 1 to 2 with serial DTE cable
 (red squigly one)
+*add ip labels as shown in "image (1).png"
 
 
