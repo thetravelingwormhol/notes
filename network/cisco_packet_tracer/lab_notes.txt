@@ -1,0 +1,37 @@
+===RESOURCES===
+help files (basically a manual):
+https://tutorials.ptnetacad.net/
+
+---LAB 1: BASIC LAN (2 pcs + 1 switch)---
+*from end devices section, add 2 pcs to workspace
+*add 2960 switch from net devices sec.
+*select 3rd cable from cable sec. (copper straightthrough
+cable)
+*connect with fast ethernet to fastEthernet0/1 interface
+on switch
+*do same with PC2 but with next interface
+*wait till cables get little green triangles on them
+*click PC1, go to desktop, click IP config
+*enter 192.168.1.10 for IP
+*enter 255.255.255.0 for subnet mask
+(no default gateway is needed for this net since both
+comp.s are on same local net)
+*for PC2 enter 192.168.1.20 for IP, same mask
+*test connection by clicking PC1, opening command prompt
+and pinging PC2's IP
+---LAB 2: configure static routing w/ 3 routers---
+*place 3 1841 routers 
+*place 3 2960-24TT switches below routers
+*place 3 PCs below 
+(since we are going to connect the routers w/ serial links
+and these routers don't have the required serial interfaces 
+by default we need to add HWIC-2T modules to the routers)
+*click on router0, go to physical tab, turn router off, 
+insert the HWIC-2T module into an available slot, turn back
+on and repeat for routers 1 and 2
+*connect each colomn together (pc to switch to router)
+with automatic ethernet cable selector
+*connect router0 to 1 and 1 to 2 with serial DTE cable
+(red squigly one)
+
+
