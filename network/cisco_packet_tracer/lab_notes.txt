@@ -82,7 +82,49 @@ as next hop
 *add hop w/ net 192.168.4.0, us. mask, 192.168.5.1 as nxt hop
 *add hop w/ net 192.168.1.0, us. mask, 192.168.5.1 as nxt hop
  
-
+---LAB 3: config-ing RIP w/ 3 routers---
+*place 3 1841 routers in a row
+*place 3 2960-24TT switches in a row below those
+*place 3 pcs in a row below those
+*add HWIC-2T modules to all routers as in Lab 2
+*connect each column of devices w/ auto cable
+*connect routers in a row w/ seriel DCE connections
+*label devices as shown in "image (1).png"
+*config PC1 from desktop tab w/ ip 192.168.1.2 and us. mask
+*add 192.168.1.1 as default gateway
+*config PC2 w/ ip 192.168.2.2, us. mask, and 192.168.2.1 as default gate
+*config PC3 according to pattern
+*config router0 ethernet interface w/ 192.168.1.1 as ip and us. mask, turn on
+*config router0 serial interface w/ 192.168.4.1 as ip and us. mask, turn on
+*config router1 ethernet interface w/ 192.168.2.1 as ip and us. mask, turn on
+*config router1 serial interface connected to router 0 w/ 192.168.4.2 as ip and us. mask, turn on
+*config router1 serial interface connected to router 2 w/ 192.168.5.1 as ip and us. mask, turn on
+*config router2 serial interface connected to router 1 w/ 192.168.5.2 as ip and us. mask, turn on
+*cofig router2 ethernet interface w/ 192.168.3.1 as ip and us. mask, turn on
+(start RIP setup)
+*open CLI tab on router0
+*enter "enable" into command line
+*enter "configure terminal"
+*enter "router rip" to enable rip
+*enter "network 192.168.1.0" to advertise the LAN connected to router0
+*enter "network 192.168.4.0" to advertise the network connecting router0 to 1
+*move to ---router 1---
+*enter "enable" into command line
+*enter "configure terminal"
+*enter "router rip" to enable rip
+(since this router is connected to 3 networks, it must advertise all 3)
+*enter "network 192.168.2.0"
+*enter "network 192.168.4.0"
+*enter "network 192.168.5.0"
+*move to ---router 2---
+*(do the whole config term. song and dance)
+*enter "network 192.168.3.0"
+*enter "network 192.168.5.0"
+(RIP is now set up)
+*verify the configuration with the "show ip protocols"
+cmd on a router to see if it's running and which nets are being advertised 
+*you can also use the "show ip route" to show the routing table
+*ping the other PCs to test setup
 
 
 
