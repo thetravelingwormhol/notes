@@ -1,0 +1,25 @@
+--Changing IP Address--
+[]$ ifconfig <interface> <ip>
+(ex: []$ ifconfig eth0 192.168.181.115)
+
+--set IP Network Mask and Broadcast Address--
+>ifconfig eth0 <ip> netmask <msk> broadcast <brdcst_ip>
+
+--spoof MAC---
+[]$ ifconfig eth0 down
+[]$ ifconfig eth0 hw ether <MAC>
+[]$ ifconfig eth0 up
+(ifconfig eth0 down;ifconfig eth0 hw ether <MAC>;ifconfig eth0 up)
+
+--get new ip from DHCP server--
+install tool?:
+[]$ apt install isc-dhcp-client
+
+first SPOOF THE MAC this will insure the server doesn't 
+re-assign you the same ip
+  
+releasing then requesting IP frm interface:
+[]$ sudo dhclient -r eth0;sudo dhclient -1 eth0
+
+  
+  
