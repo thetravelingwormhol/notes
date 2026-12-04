@@ -1,6 +1,9 @@
 (https://www.aircrack-ng.org/doku.php?id=newbie_guide)
 (https://web.archive.org/web/20260411175159/https://www.aircrack-ng.org/doku.php?id=newbie_guide)
 
+GET ADAPTER INFO
+iwconfig
+
 VIEW ACTIVE INTERFACES
 iw dev
 
