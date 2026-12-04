@@ -1,1 +1,3 @@
-
+---use google's public DNS address for resolution---
+[]$ echo "nameserver 8.8.8.8"> /etc/resolv.conf
+(replaces server config(s) in the file with the one above)
