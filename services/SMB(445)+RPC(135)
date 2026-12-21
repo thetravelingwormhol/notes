@@ -204,7 +204,8 @@ OR?
 []$ pip3 install -r requirements.txt
 
 USE: []$ ./enum4linux-ng.py 10.129.14.128 -A
-
+(NOTE: OS version detection is inaccurate for windows 11, do not
+trust the result to be exact)
 
 
 
