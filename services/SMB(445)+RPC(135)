@@ -185,6 +185,16 @@ crackmapexec smb 10.129.14.128 --shares -u '' -p ''
 
 ===enum4linux-ng===
 INSTALLATION:
+git clone https://github.com/cddmp/enum4linux-ng.git
+cd enum4linux-ng
+python3 -m venv venv
+source venv/bin/activate
+pip install wheel
+python3 -m pip install wheel
+python3 -m pip install -r requirements.txt (when this fails, just ignore it)
+python3 -m pip install impacket (repeat this for any other missing packages)
+
+
 https://github.com/cddmp/enum4linux-ng (follow directions)
 
 OR? 
@@ -194,6 +204,8 @@ OR?
 []$ pip3 install -r requirements.txt
 
 USE: []$ ./enum4linux-ng.py 10.129.14.128 -A
+
+
 
 
 
