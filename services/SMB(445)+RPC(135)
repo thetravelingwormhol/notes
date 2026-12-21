@@ -185,6 +185,10 @@ crackmapexec smb 10.129.14.128 --shares -u '' -p ''
 
 ===enum4linux-ng===
 INSTALLATION:
+https://github.com/cddmp/enum4linux-ng (follow directions)
+
+OR? 
+
 []$ git clone https://github.com/cddmp/enum4linux-ng.git
 []$ cd enum4linux-ng
 []$ pip3 install -r requirements.txt
